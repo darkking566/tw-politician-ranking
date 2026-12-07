@@ -1,10 +1,10 @@
 {
  "term": "11",
- "generated_at": "2026-12-07T07:19:05.907620+00:00",
+ "generated_at": "2026-12-07T07:30:44.380744+00:00",
  "source": {
   "ly_open_data": {
    "term": "11",
-   "fetched_at": "2026-12-07T03:42:13.635932+00:00",
+   "fetched_at": "2026-12-07T07:23:36.691009+00:00",
    "sources": {
     "legislators": {
      "dataset_id": 9,
@@ -28,7 +28,7 @@
   },
   "lyapi": {
    "term": 11,
-   "fetched_at": "2026-12-07T07:09:31.690829+00:00",
+   "fetched_at": "2026-12-07T07:30:42.468251+00:00",
    "source": "https://ly.govapi.tw/v2",
    "license": "CC-BY 4.0（歐噴公司 data.openfun.tw）",
    "meets": 1877,
@@ -70,7 +70,7 @@
   "attendance_coverage": {
    "plenary_days": 229,
    "committee_meetings": 1217,
-   "committee_meetings_with_data": 1192,
+   "committee_meetings_with_data": 1193,
    "plenary_days_with_data": 214,
    "plenary_written_interpellations": 276
   },
@@ -249,9 +249,9 @@
      "rate": 0.9393
     },
     "committee_attendance": {
-     "attended": 132,
-     "expected": 159,
-     "rate": 0.8302,
+     "attended": 133,
+     "expected": 160,
+     "rate": 0.8313,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-1-15-23",
@@ -2628,13 +2628,14 @@
     },
     "committee_attendance": {
      "attended": 156,
-     "expected": 159,
-     "rate": 0.9811,
+     "expected": 160,
+     "rate": 0.975,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-2-15-16",
       "委員會-11-6-15-6",
-      "委員會-11-6-15-7"
+      "委員會-11-6-15-7",
+      "委員會-11-6-15-8"
      ]
     },
     "committee_sit_in": {
@@ -2757,7 +2758,7 @@
      ]
     },
     "written_interpellations_in_minutes": {
-     "count": 27
+     "count": 28
     },
     "plenary_written_interpellations": {
      "count": 5,
@@ -3404,9 +3405,9 @@
      "rate": 0.9953
     },
     "committee_attendance": {
-     "attended": 180,
-     "expected": 185,
-     "rate": 0.973,
+     "attended": 181,
+     "expected": 186,
+     "rate": 0.9731,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-1-20-19",
@@ -3420,7 +3421,7 @@
      "count": 297
     },
     "oral_interpellations": {
-     "count": 248,
+     "count": 249,
      "meetings": [
       "委員會-11-1-15-11",
       "委員會-11-1-15-22",
@@ -3649,6 +3650,7 @@
       "委員會-11-6-15-5",
       "委員會-11-6-15-6",
       "委員會-11-6-15-7",
+      "委員會-11-6-15-8",
       "委員會-11-6-19-7",
       "委員會-11-6-20-5",
       "委員會-11-6-23-4",
@@ -7109,9 +7111,9 @@
      "rate": 0.9813
     },
     "committee_attendance": {
-     "attended": 150,
-     "expected": 159,
-     "rate": 0.9434,
+     "attended": 151,
+     "expected": 160,
+     "rate": 0.9437,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-2-15-16",
@@ -7129,7 +7131,7 @@
      "count": 3
     },
     "oral_interpellations": {
-     "count": 85,
+     "count": 86,
      "meetings": [
       "委員會-11-1-15-10",
       "委員會-11-1-15-11",
@@ -7211,6 +7213,7 @@
       "委員會-11-6-15-3",
       "委員會-11-6-15-5",
       "委員會-11-6-15-7",
+      "委員會-11-6-15-8",
       "聯席會議-11-1-15,19-1",
       "聯席會議-11-1-15,36-1",
       "聯席會議-11-2-15,36-1",
@@ -7970,10 +7973,10 @@
      "missed_meetings": []
     },
     "committee_sit_in": {
-     "count": 167
+     "count": 168
     },
     "oral_interpellations": {
-     "count": 222,
+     "count": 223,
      "meetings": [
       "委員會-11-1-15-11",
       "委員會-11-1-15-17",
@@ -8169,6 +8172,7 @@
       "委員會-11-5-36-26",
       "委員會-11-5-36-4",
       "委員會-11-6-15-4",
+      "委員會-11-6-15-8",
       "委員會-11-6-19-6",
       "委員會-11-6-20-2",
       "委員會-11-6-20-3",
@@ -9202,9 +9206,9 @@
      "rate": 0.9907
     },
     "committee_attendance": {
-     "attended": 152,
-     "expected": 159,
-     "rate": 0.956,
+     "attended": 153,
+     "expected": 160,
+     "rate": 0.9563,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-1-15-24",
@@ -9220,7 +9224,7 @@
      "count": 52
     },
     "oral_interpellations": {
-     "count": 115,
+     "count": 116,
      "meetings": [
       "委員會-11-1-15-10",
       "委員會-11-1-15-11",
@@ -9324,6 +9328,7 @@
       "委員會-11-6-15-5",
       "委員會-11-6-15-6",
       "委員會-11-6-15-7",
+      "委員會-11-6-15-8",
       "聯席會議-11-1-15,19-1",
       "聯席會議-11-1-15,36-1",
       "聯席會議-11-1-36,15-2",
@@ -20061,10 +20066,10 @@
      ]
     },
     "committee_sit_in": {
-     "count": 484
+     "count": 485
     },
     "oral_interpellations": {
-     "count": 338,
+     "count": 339,
      "meetings": [
       "委員會-11-1-15-11",
       "委員會-11-1-15-13",
@@ -20370,6 +20375,7 @@
       "委員會-11-5-36-29",
       "委員會-11-5-36-4",
       "委員會-11-5-36-6",
+      "委員會-11-6-15-8",
       "委員會-11-6-19-2",
       "委員會-11-6-19-4",
       "委員會-11-6-20-2",
@@ -21922,8 +21928,8 @@
     },
     "committee_attendance": {
      "attended": 150,
-     "expected": 159,
-     "rate": 0.9434,
+     "expected": 160,
+     "rate": 0.9375,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-3-15-25",
@@ -21933,6 +21939,7 @@
       "委員會-11-6-15-1",
       "委員會-11-6-15-6",
       "委員會-11-6-15-7",
+      "委員會-11-6-15-8",
       "聯席會議-11-2-20,15,19,22,23,26-2",
       "聯席會議-11-5-22,15-1"
      ]
@@ -22092,7 +22099,7 @@
      ]
     },
     "written_interpellations_in_minutes": {
-     "count": 135
+     "count": 136
     },
     "plenary_written_interpellations": {
      "count": 3,
@@ -23610,7 +23617,7 @@
      ]
     },
     "committee_sit_in": {
-     "count": 148
+     "count": 149
     },
     "oral_interpellations": {
      "count": 152,
@@ -24486,9 +24493,9 @@
      "rate": 0.986
     },
     "committee_attendance": {
-     "attended": 150,
-     "expected": 159,
-     "rate": 0.9434,
+     "attended": 151,
+     "expected": 160,
+     "rate": 0.9437,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-1-15-25",
@@ -24574,7 +24581,7 @@
      ]
     },
     "written_interpellations_in_minutes": {
-     "count": 72
+     "count": 73
     },
     "plenary_written_interpellations": {
      "count": 0,
@@ -24780,9 +24787,9 @@
      "rate": 1.0
     },
     "committee_attendance": {
-     "attended": 158,
-     "expected": 159,
-     "rate": 0.9937,
+     "attended": 159,
+     "expected": 160,
+     "rate": 0.9938,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-2-15-16"
@@ -24792,7 +24799,7 @@
      "count": 15
     },
     "oral_interpellations": {
-     "count": 115,
+     "count": 116,
      "meetings": [
       "委員會-11-1-15-10",
       "委員會-11-1-15-11",
@@ -24889,6 +24896,7 @@
       "委員會-11-6-15-5",
       "委員會-11-6-15-6",
       "委員會-11-6-15-7",
+      "委員會-11-6-15-8",
       "聯席會議-11-1-15,19-1",
       "聯席會議-11-1-15,36-1",
       "聯席會議-11-1-20,15,19,22,23,26-1",
@@ -25481,9 +25489,9 @@
      "rate": 1.0
     },
     "committee_attendance": {
-     "attended": 188,
-     "expected": 195,
-     "rate": 0.9641,
+     "attended": 189,
+     "expected": 196,
+     "rate": 0.9643,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-1-15-5",
@@ -25499,7 +25507,7 @@
      "count": 52
     },
     "oral_interpellations": {
-     "count": 111,
+     "count": 112,
      "meetings": [
       "委員會-11-1-15-10",
       "委員會-11-1-15-11",
@@ -25597,6 +25605,7 @@
       "委員會-11-6-15-5",
       "委員會-11-6-15-6",
       "委員會-11-6-15-7",
+      "委員會-11-6-15-8",
       "聯席會議-11-1-15,36-1",
       "聯席會議-11-1-20,15-1",
       "聯席會議-11-1-36,15-1",
@@ -35612,7 +35621,7 @@
      ]
     },
     "written_interpellations_in_minutes": {
-     "count": 115
+     "count": 116
     },
     "plenary_written_interpellations": {
      "count": 0,
@@ -39559,9 +39568,9 @@
      "rate": 0.9953
     },
     "committee_attendance": {
-     "attended": 154,
-     "expected": 159,
-     "rate": 0.9686,
+     "attended": 155,
+     "expected": 160,
+     "rate": 0.9688,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-2-15-16",
@@ -39575,7 +39584,7 @@
      "count": 73
     },
     "oral_interpellations": {
-     "count": 127,
+     "count": 128,
      "meetings": [
       "委員會-11-1-15-10",
       "委員會-11-1-15-11",
@@ -39690,6 +39699,7 @@
       "委員會-11-6-15-5",
       "委員會-11-6-15-6",
       "委員會-11-6-15-7",
+      "委員會-11-6-15-8",
       "委員會-11-6-22-2",
       "聯席會議-11-1-15,19-1",
       "聯席會議-11-1-15,36-1",
@@ -40544,7 +40554,7 @@
      ]
     },
     "committee_sit_in": {
-     "count": 557
+     "count": 558
     },
     "oral_interpellations": {
      "count": 364,
@@ -42784,9 +42794,9 @@
      "rate": 1.0
     },
     "committee_attendance": {
-     "attended": 146,
-     "expected": 161,
-     "rate": 0.9068,
+     "attended": 147,
+     "expected": 162,
+     "rate": 0.9074,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-1-23-10",
@@ -42810,7 +42820,7 @@
      "count": 58
     },
     "oral_interpellations": {
-     "count": 104,
+     "count": 105,
      "meetings": [
       "委員會-11-1-15-15",
       "委員會-11-1-23-11",
@@ -42908,6 +42918,7 @@
       "委員會-11-6-15-4",
       "委員會-11-6-15-5",
       "委員會-11-6-15-6",
+      "委員會-11-6-15-8",
       "委員會-11-6-23-3",
       "委員會-11-6-23-4",
       "委員會-11-6-23-6",
@@ -51642,10 +51653,10 @@
      "missed_meetings": []
     },
     "committee_sit_in": {
-     "count": 570
+     "count": 571
     },
     "oral_interpellations": {
-     "count": 273,
+     "count": 274,
      "meetings": [
       "委員會-11-1-15-17",
       "委員會-11-1-15-24",
@@ -51887,6 +51898,7 @@
       "委員會-11-5-36-10",
       "委員會-11-5-36-24",
       "委員會-11-5-36-3",
+      "委員會-11-6-15-8",
       "委員會-11-6-19-2",
       "委員會-11-6-19-3",
       "委員會-11-6-19-4",
@@ -56769,9 +56781,9 @@
      "rate": 0.9907
     },
     "committee_attendance": {
-     "attended": 153,
-     "expected": 159,
-     "rate": 0.9623,
+     "attended": 154,
+     "expected": 160,
+     "rate": 0.9625,
      "not_applicable": null,
      "missed_meetings": [
       "委員會-11-1-15-5",
@@ -56892,7 +56904,7 @@
      ]
     },
     "written_interpellations_in_minutes": {
-     "count": 22
+     "count": 23
     },
     "plenary_written_interpellations": {
      "count": 1,
@@ -60118,8 +60130,8 @@
      "rate": 0.973
     },
     "committee_attendance": {
-     "attended": 28,
-     "expected": 28,
+     "attended": 29,
+     "expected": 29,
      "rate": 1.0,
      "not_applicable": null,
      "missed_meetings": []
@@ -60128,7 +60140,7 @@
      "count": 30
     },
     "oral_interpellations": {
-     "count": 39,
+     "count": 40,
      "meetings": [
       "委員會-11-5-15-12",
       "委員會-11-5-15-13",
@@ -60164,6 +60176,7 @@
       "委員會-11-6-15-5",
       "委員會-11-6-15-6",
       "委員會-11-6-15-7",
+      "委員會-11-6-15-8",
       "委員會-11-6-19-6",
       "委員會-11-6-22-2",
       "委員會-11-6-35-4",
