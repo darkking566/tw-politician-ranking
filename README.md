@@ -13,7 +13,7 @@
 - [x] 事件資料格式：[schema/event.schema.json](schema/event.schema.json)
 - [x] 資料驗證腳本：`scripts/validate_events.py`
 - [x] 立法院開放資料抓取：提案、連署、三讀、跨黨連署、書面質詢答復（[資料來源與指標定義](docs/data-sources.md)）
-- [ ] 出席率（官方開放資料沒有，需要解析公報全文）
+- [x] 出席率與質詢：院會、委員會出席率，列席、口頭與書面質詢（資料來自立法院 API v2）
 - [ ] 質詢內容評分準則
 - [ ] 可調權重的網頁
 
@@ -22,6 +22,7 @@
 ```bash
 pip install -r requirements.txt
 python3 scripts/fetch_ly.py --term 11
+LYAPI_TOKEN=你的金鑰 python3 scripts/fetch_lyapi.py --term 11   # 金鑰：https://data.openfun.tw/user（需手機認證）
 python3 scripts/build_metrics.py --term 11
 ```
 
