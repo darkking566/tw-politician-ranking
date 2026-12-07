@@ -256,6 +256,14 @@ def build(term):
                     "bill_nos": sorted(s["lead_merged_passed"]),
                     "via_reports": {n: merged_passed[n] for n in sorted(s["lead_merged_passed"])},
                 },
+                # 立法成果：自己的版本三讀或併案三讀，依法案去重（同一份審查報告只算一次），
+                # 再加上黨團提案三讀的分攤。讓個人提案與黨團提案兩種方式只比較一次。
+                "legislation_outcomes": round(
+                    len({merged_passed.get(n, n) for n in s["lead_passed"] + s["lead_merged_passed"]})
+                    + s["caucus_passed_share"], 3),
+                "personal_passed_laws": len({merged_passed.get(n, n) for n in s["lead_passed"] + s["lead_merged_passed"]}),
+                # 提案數：單獨主提案加上黨團提案的分攤
+                "proposals_sole_or_caucus": round(s["lead_sole"] + s["caucus_share"], 3),
                 "bills_lead_from_org": {"count": len(s["lead_from_org"]), "bill_nos": sorted(s["lead_from_org"])},
                 "caucus_bills_share": round(s["caucus_share"], 3),
                 "caucus_passed_share": round(s["caucus_passed_share"], 3),

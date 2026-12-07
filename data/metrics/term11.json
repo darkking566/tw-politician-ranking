@@ -1,6 +1,6 @@
 {
  "term": "11",
- "generated_at": "2026-12-07T07:10:58.373967+00:00",
+ "generated_at": "2026-12-07T07:19:05.907620+00:00",
  "source": {
   "ly_open_data": {
    "term": "11",
@@ -214,6 +214,9 @@
       "202110219960000": "203110230100000"
      }
     },
+    "legislation_outcomes": 29.593,
+    "personal_passed_laws": 29,
+    "proposals_sole_or_caucus": 3.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -789,6 +792,9 @@
       "202110219050000": "203110233720000"
      }
     },
+    "legislation_outcomes": 52.593,
+    "personal_passed_laws": 52,
+    "proposals_sole_or_caucus": 4.148,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -1173,6 +1179,9 @@
       "202110177160000": "203110221860000"
      }
     },
+    "legislation_outcomes": 16.02,
+    "personal_passed_laws": 16,
+    "proposals_sole_or_caucus": 13.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -1605,6 +1614,9 @@
       "202110221420000": "203110228270000"
      }
     },
+    "legislation_outcomes": 39.593,
+    "personal_passed_laws": 39,
+    "proposals_sole_or_caucus": 11.148,
     "bills_lead_from_org": {
      "count": 6,
      "bill_nos": [
@@ -1879,6 +1891,9 @@
       "202110225960000": "203110229430000"
      }
     },
+    "legislation_outcomes": 6.02,
+    "personal_passed_laws": 6,
+    "proposals_sole_or_caucus": 5.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -2545,6 +2560,9 @@
       "202110223970000": "203110230100000"
      }
     },
+    "legislation_outcomes": 80.02,
+    "personal_passed_laws": 80,
+    "proposals_sole_or_caucus": 49.157,
     "bills_lead_from_org": {
      "count": 8,
      "bill_nos": [
@@ -3334,6 +3352,9 @@
       "202110225180000": "203110229430000"
      }
     },
+    "legislation_outcomes": 77.593,
+    "personal_passed_laws": 77,
+    "proposals_sole_or_caucus": 31.148,
     "bills_lead_from_org": {
      "count": 13,
      "bill_nos": [
@@ -4470,6 +4491,9 @@
       "202110231320000": "203110233090000"
      }
     },
+    "legislation_outcomes": 118.02,
+    "personal_passed_laws": 118,
+    "proposals_sole_or_caucus": 88.157,
     "bills_lead_from_org": {
      "count": 8,
      "bill_nos": [
@@ -4788,6 +4812,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 0.593,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 1.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -5032,6 +5059,9 @@
       "202110224080000": "203110230100000"
      }
     },
+    "legislation_outcomes": 31.02,
+    "personal_passed_laws": 31,
+    "proposals_sole_or_caucus": 10.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -5448,6 +5478,9 @@
       "202110209090000": "203110233060000"
      }
     },
+    "legislation_outcomes": 53.02,
+    "personal_passed_laws": 53,
+    "proposals_sole_or_caucus": 33.157,
     "bills_lead_from_org": {
      "count": 7,
      "bill_nos": [
@@ -5789,6 +5822,9 @@
       "202110225180000": "203110229430000"
      }
     },
+    "legislation_outcomes": 23.593,
+    "personal_passed_laws": 23,
+    "proposals_sole_or_caucus": 7.148,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -6120,6 +6156,9 @@
       "202110212300000": "203110224570000"
      }
     },
+    "legislation_outcomes": 6.02,
+    "personal_passed_laws": 6,
+    "proposals_sole_or_caucus": 13.157,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -6498,6 +6537,9 @@
       "202110224190000": "203110229430000"
      }
     },
+    "legislation_outcomes": 29.02,
+    "personal_passed_laws": 29,
+    "proposals_sole_or_caucus": 23.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -6759,6 +6801,9 @@
       "202110082210000": "203110233710000"
      }
     },
+    "legislation_outcomes": 9.625,
+    "personal_passed_laws": 3,
+    "proposals_sole_or_caucus": 19.75,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -7019,6 +7064,9 @@
       "202110224080000": "203110230100000"
      }
     },
+    "legislation_outcomes": 27.02,
+    "personal_passed_laws": 27,
+    "proposals_sole_or_caucus": 7.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -7366,6 +7414,9 @@
       "202110134470000": "203110172940000"
      }
     },
+    "legislation_outcomes": 31.593,
+    "personal_passed_laws": 31,
+    "proposals_sole_or_caucus": 17.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -7845,6 +7896,9 @@
       "202110224720000": "203110229430000"
      }
     },
+    "legislation_outcomes": 55.02,
+    "personal_passed_laws": 55,
+    "proposals_sole_or_caucus": 84.157,
     "bills_lead_from_org": {
      "count": 16,
      "bill_nos": [
@@ -8329,6 +8383,9 @@
       "202110224080000": "203110230100000"
      }
     },
+    "legislation_outcomes": 30.02,
+    "personal_passed_laws": 30,
+    "proposals_sole_or_caucus": 2.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -8782,6 +8839,9 @@
       "202110223130000": "203110230100000"
      }
     },
+    "legislation_outcomes": 40.593,
+    "personal_passed_laws": 40,
+    "proposals_sole_or_caucus": 26.148,
     "bills_lead_from_org": {
      "count": 7,
      "bill_nos": [
@@ -9098,6 +9158,9 @@
       "202110223830000": "203110230100000"
      }
     },
+    "legislation_outcomes": 18.02,
+    "personal_passed_laws": 18,
+    "proposals_sole_or_caucus": 28.157,
     "bills_lead_from_org": {
      "count": 6,
      "bill_nos": [
@@ -9489,6 +9552,9 @@
       "202110224130000": "203110229430000"
      }
     },
+    "legislation_outcomes": 28.02,
+    "personal_passed_laws": 28,
+    "proposals_sole_or_caucus": 17.157,
     "bills_lead_from_org": {
      "count": 3,
      "bill_nos": [
@@ -9908,6 +9974,9 @@
       "202110217760000": "203110233710000"
      }
     },
+    "legislation_outcomes": 31.02,
+    "personal_passed_laws": 31,
+    "proposals_sole_or_caucus": 27.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -10397,6 +10466,9 @@
       "202110217370000": "203110233710000"
      }
     },
+    "legislation_outcomes": 45.02,
+    "personal_passed_laws": 45,
+    "proposals_sole_or_caucus": 39.157,
     "bills_lead_from_org": {
      "count": 14,
      "bill_nos": [
@@ -12373,6 +12445,9 @@
       "202110231890000": "203110233050000"
      }
     },
+    "legislation_outcomes": 174.593,
+    "personal_passed_laws": 174,
+    "proposals_sole_or_caucus": 2.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -12828,6 +12903,9 @@
       "202110224150000": "203110230100000"
      }
     },
+    "legislation_outcomes": 57.02,
+    "personal_passed_laws": 57,
+    "proposals_sole_or_caucus": 42.157,
     "bills_lead_from_org": {
      "count": 3,
      "bill_nos": [
@@ -13127,6 +13205,9 @@
       "202110169120000": "203110232350000"
      }
     },
+    "legislation_outcomes": 15.02,
+    "personal_passed_laws": 15,
+    "proposals_sole_or_caucus": 36.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -13470,6 +13551,9 @@
       "202110223500000": "203110228270000"
      }
     },
+    "legislation_outcomes": 34.02,
+    "personal_passed_laws": 34,
+    "proposals_sole_or_caucus": 15.157,
     "bills_lead_from_org": {
      "count": 3,
      "bill_nos": [
@@ -13978,6 +14062,9 @@
       "202110225180000": "203110229430000"
      }
     },
+    "legislation_outcomes": 49.593,
+    "personal_passed_laws": 49,
+    "proposals_sole_or_caucus": 21.148,
     "bills_lead_from_org": {
      "count": 6,
      "bill_nos": [
@@ -14701,6 +14788,9 @@
       "202110220060000": "203110233720000"
      }
     },
+    "legislation_outcomes": 74.593,
+    "personal_passed_laws": 74,
+    "proposals_sole_or_caucus": 103.148,
     "bills_lead_from_org": {
      "count": 19,
      "bill_nos": [
@@ -15008,6 +15098,9 @@
       "202110036270000": "203110181620000"
      }
     },
+    "legislation_outcomes": 11.536,
+    "personal_passed_laws": 1,
+    "proposals_sole_or_caucus": 32.071,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -15260,6 +15353,9 @@
       "202110222920000": "203110228270000"
      }
     },
+    "legislation_outcomes": 14.02,
+    "personal_passed_laws": 14,
+    "proposals_sole_or_caucus": 30.157,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -15735,6 +15831,9 @@
       "202110223110000": "203110230100000"
      }
     },
+    "legislation_outcomes": 40.02,
+    "personal_passed_laws": 40,
+    "proposals_sole_or_caucus": 36.157,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -16086,6 +16185,9 @@
       "202110172270000": "203110206410000"
      }
     },
+    "legislation_outcomes": 11.593,
+    "personal_passed_laws": 11,
+    "proposals_sole_or_caucus": 6.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -16304,6 +16406,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 10.536,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 31.071,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -16786,6 +16891,9 @@
       "202110224480000": "203110233070000"
      }
     },
+    "legislation_outcomes": 46.02,
+    "personal_passed_laws": 46,
+    "proposals_sole_or_caucus": 41.157,
     "bills_lead_from_org": {
      "count": 5,
      "bill_nos": [
@@ -17366,6 +17474,9 @@
       "202110218440000": "203110228270000"
      }
     },
+    "legislation_outcomes": 50.593,
+    "personal_passed_laws": 50,
+    "proposals_sole_or_caucus": 18.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -18068,6 +18179,9 @@
       "202110231890000": "203110233050000"
      }
     },
+    "legislation_outcomes": 73.593,
+    "personal_passed_laws": 73,
+    "proposals_sole_or_caucus": 19.148,
     "bills_lead_from_org": {
      "count": 8,
      "bill_nos": [
@@ -18392,6 +18506,9 @@
       "202110220350000": "203110233720000"
      }
     },
+    "legislation_outcomes": 27.02,
+    "personal_passed_laws": 27,
+    "proposals_sole_or_caucus": 13.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -18737,6 +18854,9 @@
       "202110189690000": "203110230100000"
      }
     },
+    "legislation_outcomes": 29.593,
+    "personal_passed_laws": 29,
+    "proposals_sole_or_caucus": 18.148,
     "bills_lead_from_org": {
      "count": 12,
      "bill_nos": [
@@ -18973,6 +19093,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 0.02,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 0.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -19166,6 +19289,9 @@
       "202110048410000": "203110233720000"
      }
     },
+    "legislation_outcomes": 5.0,
+    "personal_passed_laws": 5,
+    "proposals_sole_or_caucus": 4.078,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -19885,6 +20011,9 @@
       "202110225180000": "203110229430000"
      }
     },
+    "legislation_outcomes": 82.593,
+    "personal_passed_laws": 82,
+    "proposals_sole_or_caucus": 15.148,
     "bills_lead_from_org": {
      "count": 7,
      "bill_nos": [
@@ -20505,6 +20634,9 @@
       "202110217760000": "203110233710000"
      }
     },
+    "legislation_outcomes": 29.02,
+    "personal_passed_laws": 29,
+    "proposals_sole_or_caucus": 39.157,
     "bills_lead_from_org": {
      "count": 2,
      "bill_nos": [
@@ -21244,6 +21376,9 @@
       "202110221630000": "203110228270000"
      }
     },
+    "legislation_outcomes": 95.593,
+    "personal_passed_laws": 95,
+    "proposals_sole_or_caucus": 23.148,
     "bills_lead_from_org": {
      "count": 5,
      "bill_nos": [
@@ -21744,6 +21879,9 @@
       "202110211730000": "203110222220000"
      }
     },
+    "legislation_outcomes": 41.593,
+    "personal_passed_laws": 41,
+    "proposals_sole_or_caucus": 28.148,
     "bills_lead_from_org": {
      "count": 6,
      "bill_nos": [
@@ -22411,6 +22549,9 @@
       "202110224150000": "203110230100000"
      }
     },
+    "legislation_outcomes": 67.02,
+    "personal_passed_laws": 67,
+    "proposals_sole_or_caucus": 32.157,
     "bills_lead_from_org": {
      "count": 5,
      "bill_nos": [
@@ -22819,6 +22960,9 @@
       "202110221180000": "203110233710000"
      }
     },
+    "legislation_outcomes": 16.593,
+    "personal_passed_laws": 16,
+    "proposals_sole_or_caucus": 19.148,
     "bills_lead_from_org": {
      "count": 4,
      "bill_nos": [
@@ -23408,6 +23552,9 @@
       "202110222910000": "203110230100000"
      }
     },
+    "legislation_outcomes": 64.593,
+    "personal_passed_laws": 64,
+    "proposals_sole_or_caucus": 82.148,
     "bills_lead_from_org": {
      "count": 11,
      "bill_nos": [
@@ -23898,6 +24045,9 @@
       "202110223520000": "203110228270000"
      }
     },
+    "legislation_outcomes": 42.593,
+    "personal_passed_laws": 42,
+    "proposals_sole_or_caucus": 3.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -24305,6 +24455,9 @@
       "202110218690000": "203110225510000"
      }
     },
+    "legislation_outcomes": 30.593,
+    "personal_passed_laws": 30,
+    "proposals_sole_or_caucus": 4.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -24589,6 +24742,9 @@
       "202110224190000": "203110229430000"
      }
     },
+    "legislation_outcomes": 25.02,
+    "personal_passed_laws": 25,
+    "proposals_sole_or_caucus": 10.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -24804,6 +24960,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 10.536,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 31.071,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -25284,6 +25443,9 @@
       "202110227380000": "203110233720000"
      }
     },
+    "legislation_outcomes": 46.593,
+    "personal_passed_laws": 46,
+    "proposals_sole_or_caucus": 14.148,
     "bills_lead_from_org": {
      "count": 6,
      "bill_nos": [
@@ -25738,6 +25900,9 @@
       "202110223810000": "203110229430000"
      }
     },
+    "legislation_outcomes": 47.02,
+    "personal_passed_laws": 47,
+    "proposals_sole_or_caucus": 87.157,
     "bills_lead_from_org": {
      "count": 16,
      "bill_nos": [
@@ -26287,6 +26452,9 @@
       "202110223250000": "203110228270000"
      }
     },
+    "legislation_outcomes": 49.593,
+    "personal_passed_laws": 49,
+    "proposals_sole_or_caucus": 8.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -27042,6 +27210,9 @@
       "202110206620000": "203110215200000"
      }
     },
+    "legislation_outcomes": 96.02,
+    "personal_passed_laws": 96,
+    "proposals_sole_or_caucus": 12.157,
     "bills_lead_from_org": {
      "count": 2,
      "bill_nos": [
@@ -27842,6 +28013,9 @@
       "202110227380000": "203110233720000"
      }
     },
+    "legislation_outcomes": 88.593,
+    "personal_passed_laws": 88,
+    "proposals_sole_or_caucus": 34.148,
     "bills_lead_from_org": {
      "count": 3,
      "bill_nos": [
@@ -28346,6 +28520,9 @@
       "202110224080000": "203110230100000"
      }
     },
+    "legislation_outcomes": 56.02,
+    "personal_passed_laws": 56,
+    "proposals_sole_or_caucus": 11.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -28933,6 +29110,9 @@
       "202110231320000": "203110233090000"
      }
     },
+    "legislation_outcomes": 69.02,
+    "personal_passed_laws": 69,
+    "proposals_sole_or_caucus": 72.157,
     "bills_lead_from_org": {
      "count": 5,
      "bill_nos": [
@@ -29407,6 +29587,9 @@
       "202110218060000": "203110233710000"
      }
     },
+    "legislation_outcomes": 48.02,
+    "personal_passed_laws": 48,
+    "proposals_sole_or_caucus": 52.157,
     "bills_lead_from_org": {
      "count": 7,
      "bill_nos": [
@@ -29669,6 +29852,9 @@
       "202110018490000": "203110111530000"
      }
     },
+    "legislation_outcomes": 3.593,
+    "personal_passed_laws": 3,
+    "proposals_sole_or_caucus": 5.148,
     "bills_lead_from_org": {
      "count": 2,
      "bill_nos": [
@@ -29996,6 +30182,9 @@
       "202110178350000": "203110213110000"
      }
     },
+    "legislation_outcomes": 23.593,
+    "personal_passed_laws": 23,
+    "proposals_sole_or_caucus": 30.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -30323,6 +30512,9 @@
       "202110223480000": "203110228270000"
      }
     },
+    "legislation_outcomes": 38.02,
+    "personal_passed_laws": 38,
+    "proposals_sole_or_caucus": 11.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -30849,6 +31041,9 @@
       "202110225600000": "203110230100000"
      }
     },
+    "legislation_outcomes": 63.02,
+    "personal_passed_laws": 63,
+    "proposals_sole_or_caucus": 41.157,
     "bills_lead_from_org": {
      "count": 4,
      "bill_nos": [
@@ -31215,6 +31410,9 @@
       "202110224080000": "203110230100000"
      }
     },
+    "legislation_outcomes": 33.02,
+    "personal_passed_laws": 33,
+    "proposals_sole_or_caucus": 13.157,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -31840,6 +32038,9 @@
       "202110187440000": "203110219500000"
      }
     },
+    "legislation_outcomes": 63.02,
+    "personal_passed_laws": 63,
+    "proposals_sole_or_caucus": 32.157,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -32214,6 +32415,9 @@
       "202110069320000": "203110081890000"
      }
     },
+    "legislation_outcomes": 13.786,
+    "personal_passed_laws": 1,
+    "proposals_sole_or_caucus": 47.179,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -32660,6 +32864,9 @@
       "202110223810000": "203110229430000"
      }
     },
+    "legislation_outcomes": 60.02,
+    "personal_passed_laws": 60,
+    "proposals_sole_or_caucus": 5.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -33035,6 +33242,9 @@
       "202110224190000": "203110229430000"
      }
     },
+    "legislation_outcomes": 37.02,
+    "personal_passed_laws": 37,
+    "proposals_sole_or_caucus": 31.157,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -33421,6 +33631,9 @@
       "202110171040000": "203110183030000"
      }
     },
+    "legislation_outcomes": 9.593,
+    "personal_passed_laws": 9,
+    "proposals_sole_or_caucus": 21.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -33941,6 +34154,9 @@
       "202110222590000": "203110228270000"
      }
     },
+    "legislation_outcomes": 55.593,
+    "personal_passed_laws": 55,
+    "proposals_sole_or_caucus": 30.148,
     "bills_lead_from_org": {
      "count": 9,
      "bill_nos": [
@@ -34313,6 +34529,9 @@
       "202110172260000": "203110179220000"
      }
     },
+    "legislation_outcomes": 24.593,
+    "personal_passed_laws": 24,
+    "proposals_sole_or_caucus": 6.148,
     "bills_lead_from_org": {
      "count": 3,
      "bill_nos": [
@@ -34592,6 +34811,9 @@
       "202110224130000": "203110229430000"
      }
     },
+    "legislation_outcomes": 21.02,
+    "personal_passed_laws": 21,
+    "proposals_sole_or_caucus": 5.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -34821,6 +35043,9 @@
       "202110112440000": "203110176680000"
      }
     },
+    "legislation_outcomes": 15.536,
+    "personal_passed_laws": 5,
+    "proposals_sole_or_caucus": 32.071,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -35196,6 +35421,9 @@
       "202110221250000": "203110233720000"
      }
     },
+    "legislation_outcomes": 17.593,
+    "personal_passed_laws": 17,
+    "proposals_sole_or_caucus": 59.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -35423,6 +35651,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 0.0,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 0.0,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -36201,6 +36432,9 @@
       "202110216460000": "203110233720000"
      }
     },
+    "legislation_outcomes": 85.593,
+    "personal_passed_laws": 85,
+    "proposals_sole_or_caucus": 13.148,
     "bills_lead_from_org": {
      "count": 5,
      "bill_nos": [
@@ -36505,6 +36739,9 @@
       "202110223020000": "203110228270000"
      }
     },
+    "legislation_outcomes": 26.593,
+    "personal_passed_laws": 26,
+    "proposals_sole_or_caucus": 4.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -36863,6 +37100,9 @@
       "202110220290000": "203110227980000"
      }
     },
+    "legislation_outcomes": 19.02,
+    "personal_passed_laws": 19,
+    "proposals_sole_or_caucus": 26.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -37206,6 +37446,9 @@
       "202110208010000": "203110233710000"
      }
     },
+    "legislation_outcomes": 26.593,
+    "personal_passed_laws": 26,
+    "proposals_sole_or_caucus": 6.148,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -37455,6 +37698,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 10.536,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 31.071,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -38363,6 +38609,9 @@
       "202110225180000": "203110229430000"
      }
     },
+    "legislation_outcomes": 86.593,
+    "personal_passed_laws": 86,
+    "proposals_sole_or_caucus": 23.148,
     "bills_lead_from_org": {
      "count": 12,
      "bill_nos": [
@@ -38629,6 +38878,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 10.536,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 32.071,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -39260,6 +39512,9 @@
       "202110223950000": "203110229430000"
      }
     },
+    "legislation_outcomes": 52.02,
+    "personal_passed_laws": 52,
+    "proposals_sole_or_caucus": 56.157,
     "bills_lead_from_org": {
      "count": 4,
      "bill_nos": [
@@ -39599,6 +39854,9 @@
       "202110172370000": "203110178150000"
      }
     },
+    "legislation_outcomes": 18.02,
+    "personal_passed_laws": 18,
+    "proposals_sole_or_caucus": 21.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -40237,6 +40495,9 @@
       "202110225180000": "203110229430000"
      }
     },
+    "legislation_outcomes": 81.593,
+    "personal_passed_laws": 81,
+    "proposals_sole_or_caucus": 29.148,
     "bills_lead_from_org": {
      "count": 3,
      "bill_nos": [
@@ -40928,6 +41189,9 @@
       "202110223580000": "203110230100000"
      }
     },
+    "legislation_outcomes": 41.593,
+    "personal_passed_laws": 41,
+    "proposals_sole_or_caucus": 25.148,
     "bills_lead_from_org": {
      "count": 4,
      "bill_nos": [
@@ -41555,6 +41819,9 @@
       "202110222890000": "203110227980000"
      }
     },
+    "legislation_outcomes": 52.593,
+    "personal_passed_laws": 52,
+    "proposals_sole_or_caucus": 66.148,
     "bills_lead_from_org": {
      "count": 3,
      "bill_nos": [
@@ -42075,6 +42342,9 @@
       "202110209470000": "203110222210000"
      }
     },
+    "legislation_outcomes": 29.593,
+    "personal_passed_laws": 29,
+    "proposals_sole_or_caucus": 10.148,
     "bills_lead_from_org": {
      "count": 5,
      "bill_nos": [
@@ -42483,6 +42753,9 @@
       "202110218440000": "203110228270000"
      }
     },
+    "legislation_outcomes": 32.593,
+    "personal_passed_laws": 32,
+    "proposals_sole_or_caucus": 22.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -44339,6 +44612,9 @@
       "202110225180000": "203110229430000"
      }
     },
+    "legislation_outcomes": 143.593,
+    "personal_passed_laws": 143,
+    "proposals_sole_or_caucus": 21.148,
     "bills_lead_from_org": {
      "count": 6,
      "bill_nos": [
@@ -44717,6 +44993,9 @@
       "202110225320000": "203110233710000"
      }
     },
+    "legislation_outcomes": 34.02,
+    "personal_passed_laws": 34,
+    "proposals_sole_or_caucus": 42.157,
     "bills_lead_from_org": {
      "count": 9,
      "bill_nos": [
@@ -45099,6 +45378,9 @@
       "202110175070000": "203110178140000"
      }
     },
+    "legislation_outcomes": 33.02,
+    "personal_passed_laws": 33,
+    "proposals_sole_or_caucus": 17.157,
     "bills_lead_from_org": {
      "count": 2,
      "bill_nos": [
@@ -45705,6 +45987,9 @@
       "202110223970000": "203110230100000"
      }
     },
+    "legislation_outcomes": 84.02,
+    "personal_passed_laws": 84,
+    "proposals_sole_or_caucus": 13.157,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -46527,6 +46812,9 @@
       "202110225030000": "203110227980000"
      }
     },
+    "legislation_outcomes": 90.593,
+    "personal_passed_laws": 90,
+    "proposals_sole_or_caucus": 95.148,
     "bills_lead_from_org": {
      "count": 10,
      "bill_nos": [
@@ -47184,6 +47472,9 @@
       "202110211310000": "203110222210000"
      }
     },
+    "legislation_outcomes": 43.593,
+    "personal_passed_laws": 43,
+    "proposals_sole_or_caucus": 18.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -47554,6 +47845,9 @@
       "202110222590000": "203110228270000"
      }
     },
+    "legislation_outcomes": 30.593,
+    "personal_passed_laws": 30,
+    "proposals_sole_or_caucus": 7.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -47982,6 +48276,9 @@
       "202110223020000": "203110228270000"
      }
     },
+    "legislation_outcomes": 47.593,
+    "personal_passed_laws": 47,
+    "proposals_sole_or_caucus": 23.148,
     "bills_lead_from_org": {
      "count": 10,
      "bill_nos": [
@@ -48533,6 +48830,9 @@
       "202110225180000": "203110229430000"
      }
     },
+    "legislation_outcomes": 51.593,
+    "personal_passed_laws": 51,
+    "proposals_sole_or_caucus": 53.148,
     "bills_lead_from_org": {
      "count": 8,
      "bill_nos": [
@@ -49186,6 +49486,9 @@
       "202110225120000": "203110230100000"
      }
     },
+    "legislation_outcomes": 63.02,
+    "personal_passed_laws": 63,
+    "proposals_sole_or_caucus": 17.157,
     "bills_lead_from_org": {
      "count": 2,
      "bill_nos": [
@@ -49832,6 +50135,9 @@
       "202110224510000": "203110229430000"
      }
     },
+    "legislation_outcomes": 73.02,
+    "personal_passed_laws": 73,
+    "proposals_sole_or_caucus": 29.157,
     "bills_lead_from_org": {
      "count": 4,
      "bill_nos": [
@@ -50161,6 +50467,9 @@
       "202110214850000": "203110225510000"
      }
     },
+    "legislation_outcomes": 19.593,
+    "personal_passed_laws": 19,
+    "proposals_sole_or_caucus": 31.148,
     "bills_lead_from_org": {
      "count": 10,
      "bill_nos": [
@@ -50875,6 +51184,9 @@
       "202110225180000": "203110229430000"
      }
     },
+    "legislation_outcomes": 59.593,
+    "personal_passed_laws": 59,
+    "proposals_sole_or_caucus": 1.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -51244,6 +51556,9 @@
       "202110217080000": "203110220400000"
      }
     },
+    "legislation_outcomes": 27.02,
+    "personal_passed_laws": 27,
+    "proposals_sole_or_caucus": 24.157,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -51670,6 +51985,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 0.593,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 1.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -52216,6 +52534,9 @@
       "202110217350000": "203110230100000"
      }
     },
+    "legislation_outcomes": 73.593,
+    "personal_passed_laws": 73,
+    "proposals_sole_or_caucus": 12.148,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -54025,6 +54346,9 @@
       "202110225190000": "203110230100000"
      }
     },
+    "legislation_outcomes": 157.593,
+    "personal_passed_laws": 157,
+    "proposals_sole_or_caucus": 76.148,
     "bills_lead_from_org": {
      "count": 12,
      "bill_nos": [
@@ -54396,6 +54720,9 @@
       "202110209560000": "203110222230000"
      }
     },
+    "legislation_outcomes": 20.593,
+    "personal_passed_laws": 20,
+    "proposals_sole_or_caucus": 13.148,
     "bills_lead_from_org": {
      "count": 4,
      "bill_nos": [
@@ -54802,6 +55129,9 @@
       "202110223370000": "203110230100000"
      }
     },
+    "legislation_outcomes": 39.02,
+    "personal_passed_laws": 39,
+    "proposals_sole_or_caucus": 31.157,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -55530,6 +55860,9 @@
       "202110228790000": "203110233050000"
      }
     },
+    "legislation_outcomes": 66.593,
+    "personal_passed_laws": 66,
+    "proposals_sole_or_caucus": 43.148,
     "bills_lead_from_org": {
      "count": 2,
      "bill_nos": [
@@ -56386,6 +56719,9 @@
       "202110220490000": "203110233720000"
      }
     },
+    "legislation_outcomes": 22.02,
+    "personal_passed_laws": 22,
+    "proposals_sole_or_caucus": 11.157,
     "bills_lead_from_org": {
      "count": 5,
      "bill_nos": [
@@ -57945,6 +58281,9 @@
       "202110231890000": "203110233050000"
      }
     },
+    "legislation_outcomes": 161.593,
+    "personal_passed_laws": 161,
+    "proposals_sole_or_caucus": 2.148,
     "bills_lead_from_org": {
      "count": 1,
      "bill_nos": [
@@ -58309,6 +58648,9 @@
       "202110221090000": "203110233720000"
      }
     },
+    "legislation_outcomes": 37.02,
+    "personal_passed_laws": 37,
+    "proposals_sole_or_caucus": 33.157,
     "bills_lead_from_org": {
      "count": 17,
      "bill_nos": [
@@ -58656,6 +58998,9 @@
       "202110218780000": "203110230100000"
      }
     },
+    "legislation_outcomes": 21.02,
+    "personal_passed_laws": 21,
+    "proposals_sole_or_caucus": 14.078,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -58848,6 +59193,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 5.875,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 26.857,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -59011,6 +59359,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 2.25,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 16.107,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -59150,6 +59501,9 @@
       "202110216710000": "203110227980000"
      }
     },
+    "legislation_outcomes": 3.25,
+    "personal_passed_laws": 1,
+    "proposals_sole_or_caucus": 17.107,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -59277,6 +59631,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 2.25,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 16.107,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -59415,6 +59772,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 2.25,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 16.107,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -59528,6 +59888,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 2.25,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 16.107,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -59637,6 +60000,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 1.625,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 4.75,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
@@ -59723,6 +60089,9 @@
      "bill_nos": [],
      "via_reports": {}
     },
+    "legislation_outcomes": 0.625,
+    "personal_passed_laws": 0,
+    "proposals_sole_or_caucus": 10.5,
     "bills_lead_from_org": {
      "count": 0,
      "bill_nos": []
