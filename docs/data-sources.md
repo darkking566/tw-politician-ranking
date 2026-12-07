@@ -5,7 +5,12 @@
 
 ## 1. 資料來源
 
-目前只使用**立法院開放資料服務平台**（<https://data.ly.gov.tw>）的官方資料。
+使用兩個來源：
+
+1. **立法院開放資料服務平台**（<https://data.ly.gov.tw>）：官方資料，存放於 `data/raw/ly/`
+2. **立法院 API v2**（<https://ly.govapi.tw>，歐噴公司維護，CC-BY 4.0）：從公報解析出的會議議事錄，包含出席、列席與質詢名單，存放於 `data/raw/lyapi/`。需要在 <https://data.openfun.tw/user> 申請金鑰
+
+### 1.1 官方開放資料
 
 | 檔案 | 資料集 | 內容 |
 |---|---|---|
@@ -13,13 +18,24 @@
 | `bills.json` | [20 議案提案](https://data.ly.gov.tw/getds.action?id=20) | 議案編號、提案人、連署人、議案狀態 |
 | `interpellation_replies.json` | [1 質詢事項（行政院答復部分）](https://data.ly.gov.tw/getds.action?id=1) | 行政院送交的書面質詢答復清單 |
 
+### 1.2 立法院 API v2
+
+| 檔案 | 端點 | 內容 |
+|---|---|---|
+| `meets.json` | `/meets?屆=11` | 該屆所有會議列表，含院會每日出席名單 |
+| `meet/<會議代碼>.json` | `/meet/<會議代碼>` | 單場會議詳細資料；其中「議事錄」有出席委員、列席委員、請假委員、口頭與書面質詢名單 |
+| `interpellations.json` | `/interpellations?屆=11` | 院會書面質詢，含質詢全文 |
+
 ### 重現步驟
 
 ```bash
 pip install -r requirements.txt
-python3 scripts/fetch_ly.py --term 11      # 下載原始資料到 data/raw/（不納入版本控制）
-python3 scripts/build_metrics.py --term 11 # 產生 data/metrics/term11.json
+python3 scripts/fetch_ly.py --term 11                       # 官方開放資料
+LYAPI_TOKEN=你的金鑰 python3 scripts/fetch_lyapi.py --term 11  # 會議議事錄（約 1,350 場，可中斷續傳）
+python3 scripts/build_metrics.py --term 11                  # 產生 data/metrics/term11.json
 ```
+
+原始資料存放於 `data/raw/`，不納入版本控制。
 
 官方資料每天更新，議案狀態也會改變，所以不同日期抓取的結果會不同。
 `data/metrics/term11.json` 的 `source.fetched_at` 記錄了抓取時間。
@@ -39,6 +55,12 @@ python3 scripts/build_metrics.py --term 11 # 產生 data/metrics/term11.json
 | `cross_party_cosign_rate` 跨黨連署率 | 連署的議案中，提案人全部屬於其他政黨的比例 | 以「黨籍」欄位判斷，無黨籍視為一個獨立群體。第 11 屆有 84% 的委員低於 1%，差異需要謹慎解讀。小黨與無黨籍委員因為同黨人數少，數值天生較高 |
 | `cross_party_cosigner_rate` 主提案的跨黨連署率 | 自己主提案的議案中，連署人屬於其他政黨的比例 | 第 11 屆中位數約 3.7%。小黨與無黨籍委員需要跨黨連署才能達到提案門檻，數值天生較高，不宜與大黨委員直接比較 |
 | `interpellation_replies` 書面質詢答復數 | 行政院書面答復中提到該委員的件數 | **資料不完整，預設不計入排名**，見下節 |
+| `plenary_attendance` 院會出席率 | 有出席名單的院會「會議日」中，名列出席的比例。分母只計在職期間的會議日 | **鑑別度低**：「出席」是簽到，簽到後不一定留在議場。第 11 屆幾乎所有委員都在 92% 以上。請假（含病假、公務）也算未出席 |
+| `committee_attendance` 委員會出席率 | 所屬委員會（含聯席會議）召開的會議中，議事錄列為出席的比例。所屬委員會依官方資料各會期的委員會名單判斷，`missed_meetings` 列出每一場未出席的會議代碼 | 同樣是簽到；會期中途換委員會無法反映；跨多天的會議算一場。**正副院長依慣例不參加委員會，標示為不適用** |
+| `committee_sit_in` 列席次數 | 以非成員身分參加其他委員會會議的次數 | 只代表參與範圍，不代表品質 |
+| `oral_interpellations` 口頭質詢場次 | 議事錄中列為口頭質詢的會議場數（院會與委員會），附會議代碼 | 召委主持會議時通常不質詢；只算場次，不看內容 |
+| `written_interpellations_in_minutes` 議事錄中的書面質詢 | 議事錄中列為書面質詢的次數 | 書面質詢有時是因為未到場口頭質詢而改提 |
+| `plenary_written_interpellations` 院會書面質詢 | 立法院 API 的院會書面質詢件數，附質詢編號，可查全文 | 只有院會，不含委員會 |
 | `days_in_office` 在職天數 | 到職日到離職日（或抓取日）的天數 | 遞補或中途離職的委員在職時間較短，比較時應換算成每日或每會期 |
 
 ## 3. 已知的資料問題
@@ -47,7 +69,7 @@ python3 scripts/build_metrics.py --term 11 # 產生 data/metrics/term11.json
 
 1. **官方開放資料沒有出席紀錄。**
    「會議資訊」（資料集 42）有一個 `attendLegislator`（出席委員）欄位，但實際內容是**會議主持人**，院會則是空白，不能用來計算出席率。
-   真正的出席名單在公報的院會、委員會紀錄全文中，需要另外解析，列為下一階段工作。
+   因此出席資料改用立法院 API v2 從公報解析的議事錄。
 2. **「三讀通過議案」（資料集 48）目前回傳空值。**
    因此改用議案提案資料的 `billStatus` 判斷是否三讀。
 3. **「會議資訊」的屆別欄位不可靠。**
@@ -65,6 +87,11 @@ python3 scripts/build_metrics.py --term 11 # 產生 data/metrics/term11.json
    比對時以姓名開頭的中文部分為準，黏在一起的會嘗試拆成已知姓名。比對不到的姓名會列在輸出的 `summary.unmatched_names`。
 8. **政府提案與黨團提案沒有個別提案人**（第 11 屆有 1,017 件），不歸屬於任何委員。
 
+9. **出席資料有刊登時間差。**
+   公報刊登需要時間，最近幾週的會議通常還沒有議事錄。沒有出席名單的會議日或會議**不列入計算**（不當作全員缺席），涵蓋率記錄在輸出的 `summary.attendance_coverage`。
+10. **院會議事錄只記錄一天。**
+    一次院會常跨兩天，議事錄只記錄其中一天的出席名單，因此以會議列表的每日名單為主，議事錄只用來補足空白的日子。
+
 ## 4. 委員識別碼
 
 委員 `id` 目前由官方英文姓名轉成小寫連字號（例如 `tinghsueh-chung`）。
@@ -73,6 +100,6 @@ python3 scripts/build_metrics.py --term 11 # 產生 data/metrics/term11.json
 
 ## 5. 下一步
 
-- 從公報全文解析院會與委員會的出席名單，計算出席率
-- 取得口頭質詢的完整紀錄，作為質詢內容分析的基礎
+- 區分請假（議事錄有請假委員名單）與無故缺席
+- 取得口頭質詢的完整逐字稿，作為質詢內容分析的基礎
 - 處理併案審查：把併案後三讀的議案，追溯回所有被併案的版本

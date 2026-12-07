@@ -147,6 +147,16 @@ def build(term):
             stats[leg["name"]]["interpellation_replies"].append(
                 {"session": r["sessionPeriod"], "sitting": r["sessionTimes"], "text": r["item"]})
 
+    # 出席與質詢（需要先執行 fetch_lyapi.py；沒有資料時略過）
+    lyapi_dir = ROOT / "data" / "raw" / "lyapi" / f"term{term}"
+    lyapi, lyapi_coverage, lyapi_meta = {}, None, None
+    if (lyapi_dir / "meets.json").exists():
+        from lyapi_metrics import compute
+        lyapi, lyapi_coverage = compute(lyapi_dir, legislators, matcher, term)
+        lyapi_meta = json.loads((lyapi_dir / "_meta.json").read_text(encoding="utf-8"))
+    else:
+        print("提醒：找不到 data/raw/lyapi，略過出席與質詢指標（請執行 scripts/fetch_lyapi.py）")
+
     out = []
     used_ids = set()
     for l in legislators:
@@ -185,19 +195,21 @@ def build(term):
                     "count": len(s["interpellation_replies"]),
                     "items": s["interpellation_replies"],
                 },
+                **lyapi.get(l["name"], {}),
             },
         })
 
     result = {
         "term": term,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source": meta,
+        "source": {"ly_open_data": meta, "lyapi": lyapi_meta},
         "definitions": "docs/data-sources.md",
         "summary": {
             "legislators": len(out),
             "bills": len(bills),
             "bills_without_individual_proposer": caucus_bills,
             "interpellation_replies": len(replies),
+            "attendance_coverage": lyapi_coverage,
             "unmatched_names": dict(matcher.unmatched),
         },
         "legislators": out,
