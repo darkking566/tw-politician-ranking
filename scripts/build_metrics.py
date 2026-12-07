@@ -96,8 +96,9 @@ class Matcher:
         return hits
 
 
-def build(term):
-    raw_dir = ROOT / "data" / "raw" / "ly" / f"term{term}"
+def build(term, root=ROOT):
+    """root：專案根目錄，測試時可指向假資料。"""
+    raw_dir = root / "data" / "raw" / "ly" / f"term{term}"
     if not raw_dir.exists():
         sys.exit(f"找不到 {raw_dir}，請先執行 scripts/fetch_ly.py --term {term}")
     load = lambda n: json.loads((raw_dir / f"{n}.json").read_text(encoding="utf-8"))
@@ -113,7 +114,7 @@ def build(term):
         bills.setdefault(b["billNo"], b)
 
     # 已三讀的併案審查報告所涵蓋的各版本（立法院 API v2；沒有資料時為空）
-    lyapi_dir = ROOT / "data" / "raw" / "lyapi" / f"term{term}"
+    lyapi_dir = root / "data" / "raw" / "lyapi" / f"term{term}"
     merged_passed = {}
     if (lyapi_dir / "review_reports.json").exists():
         for r in json.loads((lyapi_dir / "review_reports.json").read_text(encoding="utf-8")):
@@ -298,14 +299,15 @@ def build(term):
         },
         "legislators": out,
     }
-    out_path = ROOT / "data" / "metrics" / f"term{term}.json"
+    out_path = root / "data" / "metrics" / f"term{term}.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(f"委員 {len(out)} 位，議案 {len(bills)} 件（無個別提案人 {caucus_bills} 件），書面答復 {len(replies)} 筆")
     if matcher.unmatched:
         print(f"警告：{len(matcher.unmatched)} 個姓名無法對應：{dict(matcher.unmatched)}")
-    print(f"輸出：{out_path.relative_to(ROOT)}")
+    print(f"輸出：{out_path.relative_to(root)}")
+    return result
 
 
 def main():

@@ -28,6 +28,22 @@ python3 scripts/build_metrics.py --term 11
 
 結果在 `data/metrics/term11.json`。使用前請先讀[各指標的限制](docs/data-sources.md#2-指標定義)。
 
+## 更新資料
+
+```bash
+LYAPI_TOKEN=你的金鑰 scripts/refresh_all.sh 11
+```
+
+依序抓取官方開放資料與立法院 API、重算指標與網頁資料，最後執行測試。
+
+## 測試
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+測試使用一份小型假資料，涵蓋姓名格式不一致、重複議案、併案去重、黨團分攤、中途離職等情況。推送到 GitHub 時也會自動執行。
+
 ## 網頁
 
 ```bash
