@@ -46,6 +46,8 @@ def main():
         merged = m["bills_lead_merged_passed"]["bill_nos"]
         used_bills.update(merged)
         missed = m["committee_attendance"]["missed_meetings"]
+        on_leave = m["committee_attendance"]["on_leave_meetings"]
+        used_meets.update(on_leave)
         written = m["plenary_written_interpellations"]["ids"]
         used_bills.update(passed)
         used_meets.update(missed)
@@ -59,9 +61,11 @@ def main():
             "days": l["days_in_office"],
             "leave": l["leave_reason"],
             "v": {
-                "committeeAtt": [m["committee_attendance"]["attended"], m["committee_attendance"]["expected"]],
+                "committeeAtt": [m["committee_attendance"]["attended"], m["committee_attendance"]["expected"],
+                                 m["committee_attendance"]["on_leave"]],
                 "committeeNA": m["committee_attendance"]["not_applicable"],
-                "plenaryAtt": [m["plenary_attendance"]["attended"], m["plenary_attendance"]["expected"]],
+                "plenaryAtt": [m["plenary_attendance"]["attended"], m["plenary_attendance"]["expected"],
+                               m["plenary_attendance"]["on_leave"]],
                 "oral": m["oral_interpellations"]["count"],
                 "passed": m["bills_lead_passed"]["count"],
                 "mergedPassed": m["bills_lead_merged_passed"]["count"],
@@ -78,7 +82,7 @@ def main():
                 "pWritten": m["plenary_written_interpellations"]["count"],
             },
             "partyGroup": l["party_group"],
-            "lists": {"passed": passed, "merged": merged, "missed": missed, "written": written},
+            "lists": {"passed": passed, "merged": merged, "missed": missed, "onLeave": on_leave, "written": written},
         })
 
     out = {

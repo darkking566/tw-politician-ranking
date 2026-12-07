@@ -113,6 +113,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="presets" id="presets" role="group" aria-label="預設組合"></div>
 <div id="weights"></div>
 <div class="filters">
+<label><input type="checkbox" id="f-leave"> 請假不算缺席（從出席率的分母扣除）</label>
 <label><input type="checkbox" id="f-left"> 顯示已離職委員</label>
 <label><input type="checkbox" id="f-short"> 顯示在職未滿 90 天的委員</label>
 </div>
@@ -143,7 +144,8 @@ footer{font-size:14px;color:var(--mute)}
 <div>
 <h3>使用前請先知道</h3>
 <ul>
-<li>出席是指<strong>簽到</strong>，簽到後不一定留在會場；請假也算未出席。</li>
+<li>出席是指<strong>簽到</strong>，簽到後不一定留在會場。</li>
+<li>預設把請假也算成未出席，因為請假不需公開理由。勾選「請假不算缺席」可以改變這一點。院會的請假名單只涵蓋約一半的會議日，委員會則是完整的。</li>
 <li>主提案數容易灌水：同一部法律可以分條提出，也可以互相列名。因此預設權重為 0。</li>
 <li>「立法成果」合併了三種方式：自己的版本三讀、自己的版本被併案後三讀、黨團提案三讀。合併是為了讓個人提案與黨團提案只比較一次，不因為拆成多項指標而重複吃虧。各組成項目仍列在下方，預設權重為 0。</li>
 <li>黨團名義的提案（民眾黨大多以黨團提案）平均分給提案當時在職的黨團成員。這是一種近似：黨團提案實際上由哪位委員主導，公開資料無法得知。</li>
@@ -161,7 +163,7 @@ footer{font-size:14px;color:var(--mute)}
 <script>
 {
 const METRICS = [
-  {k:"committeeAtt", label:"委員會出席率", w:20, unit:"%", note:"所屬委員會開會時有簽到的比例。正副院長不適用。"},
+  {k:"committeeAtt", label:"委員會出席率", w:20, unit:"%", note:"所屬委員會開會時有簽到的比例。正副院長不適用。可選擇請假是否算缺席。"},
   {k:"plenaryAtt", label:"院會出席率", w:5, unit:"%", note:"幾乎所有人都在 92% 以上，鑑別度低，預設權重低。"},
   {k:"oral", label:"口頭質詢", w:20, unit:"場／年", note:"有口頭質詢的會議場數（院會與委員會），只算場次，不看內容。"},
   {k:"legislation", label:"立法成果", w:25, unit:"部／年", note:"參與通過的法律數：自己的版本三讀或併案三讀（同一部法律只算一次），加上黨團提案三讀的分攤。多數黨的提案較容易通過，對多數黨有利。"},
@@ -192,22 +194,29 @@ const fmt = (n, d=1) => n == null ? "—" : Number(n).toLocaleString("zh-TW", {m
 let weights = {...PRESETS["預設"]};
 try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) weights = {...weights, ...s}; } catch (e) {}
 let data = null, people = [], open = new Set();
+let leaveExcused = false;
+try { leaveExcused = localStorage.getItem(STORE + "-leave") === "1"; } catch (e) {}
 const $ = id => document.getElementById(id);
 
+// 出席率：[出席, 應出席, 請假]；勾選「請假不算缺席」時，請假的會議從分母扣除
+function attRate([att, exp, leave]) {
+  const denom = leaveExcused ? exp - leave : exp;
+  return denom < 10 ? null : att / denom * 100;
+}
 // 各指標的原始值（換算後），沒有資料回傳 null
 function value(p, k) {
   const v = p.v, perYear = n => p.days > 0 ? n / p.days * 365 : null;
   switch (k) {
-    case "committeeAtt": return v.committeeNA || v.committeeAtt[1] < 10 ? null : v.committeeAtt[0] / v.committeeAtt[1] * 100;
-    case "plenaryAtt": return v.plenaryAtt[1] < 10 ? null : v.plenaryAtt[0] / v.plenaryAtt[1] * 100;
+    case "committeeAtt": return v.committeeNA ? null : attRate(v.committeeAtt);
+    case "plenaryAtt": return attRate(v.plenaryAtt);
     case "cross": return v.cross == null || v.cosigned < 20 ? null : v.cross * 100;
     default: return perYear(v[k]);
   }
 }
 function rawText(p, k) {
   const v = p.v;
-  if (k === "committeeAtt") return v.committeeNA ? `不適用（${v.committeeNA}）` : `${v.committeeAtt[0]} / ${v.committeeAtt[1]} 場`;
-  if (k === "plenaryAtt") return `${v.plenaryAtt[0]} / ${v.plenaryAtt[1]} 天`;
+  if (k === "committeeAtt") return v.committeeNA ? `不適用（${v.committeeNA}）` : `${v.committeeAtt[0]} / ${v.committeeAtt[1]} 場，請假 ${v.committeeAtt[2]}`;
+  if (k === "plenaryAtt") return `${v.plenaryAtt[0]} / ${v.plenaryAtt[1]} 天，請假 ${v.plenaryAtt[2]}`;
   if (k === "cross") return v.cross == null ? "—" : `連署 ${v.cosigned} 件`;
   if (k === "caucus" || k === "caucusPassed") return `${fmt(v[k], 1)} 件（分攤）`;
   if (k === "legislation") return `個人 ${v.personalLaws} 部＋黨團 ${fmt(v.caucusPassed, 1)} 部`;
@@ -280,7 +289,8 @@ function detail(p) {
     <div class="scroll"><table><thead><tr><th>指標</th><th>原始紀錄</th><th>換算</th><th>百分位</th><th>權重</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${list("主提案三讀的議案", p.lists.passed, bill)}
     ${list("主提案併案三讀的議案", p.lists.merged, bill)}
-    ${list("缺席的委員會會議", p.lists.missed, meet)}
+    ${list("未請假而缺席的委員會會議", p.lists.missed, meet)}
+    ${list("請假的委員會會議", p.lists.onLeave, meet)}
     ${list("院會書面質詢", p.lists.written, intp)}
   </div>`;
 }
@@ -328,6 +338,12 @@ $("board").addEventListener("click", e => {
   render();
 });
 for (const id of ["q", "party", "f-left", "f-short"]) $(id).addEventListener("input", render);
+$("f-leave").checked = leaveExcused;
+$("f-leave").addEventListener("input", () => {
+  leaveExcused = $("f-leave").checked;
+  try { localStorage.setItem(STORE + "-leave", leaveExcused ? "1" : "0"); } catch (e) {}
+  if (data) { prepare(); render(); }
+});
 if (matchMedia("(min-width: 900px)").matches) $("panel").open = true;
 
 renderWeights();

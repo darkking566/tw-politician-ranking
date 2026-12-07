@@ -62,8 +62,8 @@ def compute(raw_dir, legislators, matcher, term="11"):
     members = {l["name"]: _memberships(l) for l in legislators}
 
     s = defaultdict(lambda: {
-        "plenary_attended": 0, "plenary_expected": 0,
-        "committee_attended": 0, "committee_expected": 0, "committee_missed": [],
+        "plenary_attended": 0, "plenary_expected": 0, "plenary_on_leave": [],
+        "committee_attended": 0, "committee_expected": 0, "committee_missed": [], "committee_on_leave": [],
         "committee_sit_in": 0, "oral": [], "written_in_minutes": 0, "plenary_written": [],
     })
     cov = defaultdict(int)
@@ -83,20 +83,31 @@ def compute(raw_dir, legislators, matcher, term="11"):
             for day in m.get("會議資料") or []:
                 if day.get("日期"):
                     by_day.setdefault(day["日期"][:10], []).extend(day.get("出席委員") or [])
+            leave_by_day = {}
             for x in minutes:
                 d = _minutes_date(x.get("時間"))
                 if d and d in by_day and not by_day[d]:
                     by_day[d] = x.get("出席委員") or []
+                if d:
+                    # 請假名單只在議事錄記錄的那一天才有
+                    leave_by_day[d] = names(x.get("請假委員"))
             for d, attendees in by_day.items():
                 cov["plenary_days"] += 1
                 if not attendees or d >= date.today().isoformat():
                     continue
                 cov["plenary_days_with_data"] += 1
                 attended = names(attendees)
+                on_leave = leave_by_day.get(d, set())
+                if d in leave_by_day:
+                    cov["plenary_days_with_leave_list"] += 1
                 for leg in legislators:
                     if _in_office(leg, _date(d)):
-                        s[leg["name"]]["plenary_expected"] += 1
-                        s[leg["name"]]["plenary_attended"] += leg["name"] in attended
+                        n = leg["name"]
+                        s[n]["plenary_expected"] += 1
+                        if n in attended:
+                            s[n]["plenary_attended"] += 1
+                        elif n in on_leave:
+                            s[n]["plenary_on_leave"].append(d)
 
         if kind in COMMITTEE_TYPES:
             dates = [x for x in (m.get("日期") or []) if x]
@@ -108,6 +119,7 @@ def compute(raw_dir, legislators, matcher, term="11"):
                 continue  # 沒有議事錄或出席名單，不列入計算
             cov["committee_meetings_with_data"] += 1
             sitting_in = set().union(*(names(x.get("列席委員")) for x in minutes))
+            on_leave = set().union(*(names(x.get("請假委員")) for x in minutes))
             committees = set(m.get("委員會代號:str") or [])
             d = _date(min(dates))
             for leg in legislators:
@@ -117,6 +129,8 @@ def compute(raw_dir, legislators, matcher, term="11"):
                     s[n]["committee_expected"] += 1
                     if n in attended:
                         s[n]["committee_attended"] += 1
+                    elif n in on_leave:
+                        s[n]["committee_on_leave"].append(m["會議代碼"])
                     else:
                         s[n]["committee_missed"].append(m["會議代碼"])
                 elif n in sitting_in:
@@ -143,17 +157,25 @@ def compute(raw_dir, legislators, matcher, term="11"):
         if leg["name"] in presiding:
             x["committee_expected"] = x["committee_attended"] = 0
             x["committee_missed"] = []
+            x["committee_on_leave"] = []
         oral_meetings = sorted(set(x["oral"]))
         result[leg["name"]] = {
             "plenary_attendance": {
                 "attended": x["plenary_attended"], "expected": x["plenary_expected"],
                 "rate": ratio(x["plenary_attended"], x["plenary_expected"]),
+                "on_leave": len(x["plenary_on_leave"]),
+                "rate_excluding_leave": ratio(x["plenary_attended"], x["plenary_expected"] - len(x["plenary_on_leave"])),
+                "on_leave_days": sorted(x["plenary_on_leave"]),
             },
             "committee_attendance": {
                 "attended": x["committee_attended"], "expected": x["committee_expected"],
                 "rate": ratio(x["committee_attended"], x["committee_expected"]),
+                "on_leave": len(x["committee_on_leave"]),
+                "rate_excluding_leave": ratio(x["committee_attended"], x["committee_expected"] - len(x["committee_on_leave"])),
                 "not_applicable": "正副院長" if leg["name"] in presiding else None,
+                # missed_meetings：未請假而缺席；on_leave_meetings：請假
                 "missed_meetings": sorted(x["committee_missed"]),
+                "on_leave_meetings": sorted(x["committee_on_leave"]),
             },
             "committee_sit_in": {"count": x["committee_sit_in"]},
             "oral_interpellations": {"count": len(oral_meetings), "meetings": oral_meetings},

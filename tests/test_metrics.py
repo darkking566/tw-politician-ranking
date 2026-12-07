@@ -84,10 +84,11 @@ MEETS = [
 ]
 
 MEET_DETAILS = {
-    "院會-11-1-1": {"議事錄": {"時間": "中華民國113年2月23日（星期五）上午9時", "出席委員": ["王小明", "黃仁"]}},
+    "院會-11-1-1": {"議事錄": {"時間": "中華民國113年2月23日（星期五）上午9時", "出席委員": ["王小明", "黃仁"],
+                             "請假委員": ["林大華"]}},
     "院會-11-1-2": {"議事錄": None},
     "委員會-11-1-15-1": {"議事錄": {
-        "出席委員": ["王小明", "黃仁"], "列席委員": [INDIG_LY],
+        "出席委員": ["王小明"], "請假委員": ["黃仁"], "列席委員": [INDIG_LY],
         "質詢": [{"種類": "口頭質詢", "委員": ["王小明", INDIG_LY]},
                {"種類": "書面質詢", "委員": ["林大華"]}]}},
     "委員會-11-1-15-2": {"議事錄": None},
@@ -167,11 +168,19 @@ class BuildMetricsTest(unittest.TestCase):
         self.assertEqual(att("王小明"), (3, 3))
         self.assertEqual(att("黃仁"), (2, 3))
         self.assertEqual(att("陳美"), (1, 2))
+        # 林大華第二天請假（議事錄記錄的那天），第三天未請假缺席
+        pl = self.p["林大華"]["plenary_attendance"]
+        self.assertEqual((pl["attended"], pl["expected"], pl["on_leave"]), (1, 3, 1))
+        self.assertEqual(pl["rate_excluding_leave"], 0.5)
 
     def test_committee_attendance(self):
         c = lambda n: self.p[n]["committee_attendance"]
         self.assertEqual((c("王小明")["attended"], c("王小明")["expected"]), (1, 1))
-        self.assertEqual(c("林大華")["missed_meetings"], ["委員會-11-1-15-1"])
+        self.assertEqual(c("林大華")["missed_meetings"], ["委員會-11-1-15-1"])  # 未請假
+        self.assertEqual(c("黃仁")["on_leave_meetings"], ["委員會-11-1-15-1"])
+        self.assertEqual(c("黃仁")["missed_meetings"], [])
+        self.assertEqual(c("黃仁")["rate"], 0.0)
+        self.assertIsNone(c("黃仁")["rate_excluding_leave"])  # 唯一一場請假，分母為 0
         self.assertIsNone(c(INDIG_LY)["rate"])  # 不是內政委員會成員
         self.assertEqual(self.p[INDIG_LY]["committee_sit_in"]["count"], 1)
         self.assertEqual(c("韓國瑜")["not_applicable"], "正副院長")
