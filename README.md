@@ -15,7 +15,7 @@
 - [x] 立法院開放資料抓取：提案、連署、三讀、跨黨連署、書面質詢答復（[資料來源與指標定義](docs/data-sources.md)）
 - [x] 出席率與質詢：院會、委員會出席率，列席、口頭與書面質詢（資料來自立法院 API v2）
 - [ ] 質詢內容評分準則
-- [ ] 可調權重的網頁
+- [x] 可調權重的網頁：`web/`
 
 ## 產生立委指標
 
@@ -27,6 +27,15 @@ python3 scripts/build_metrics.py --term 11
 ```
 
 結果在 `data/metrics/term11.json`。使用前請先讀[各指標的限制](docs/data-sources.md#2-指標定義)。
+
+## 網頁
+
+```bash
+python3 scripts/build_site_data.py --term 11   # 產生 web/data/term11.json
+cd web && python3 -m http.server 8000          # 開啟 http://localhost:8000
+```
+
+網頁把每項指標換算成百分位，再依使用者設定的權重加權平均。計算方式與已知偏差寫在網頁下方。
 
 ## 提交事件
 

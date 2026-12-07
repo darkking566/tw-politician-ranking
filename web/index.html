@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>立委問政指標</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+TC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a public record, calm and exact, no side taken
+   IDEA a railway timetable board: every legislator a line, rank as the hanging numeral, your weights set the order
+   PICTURE the ranked board itself, each row a score bar on one shared 0–100 scale
+   COLOUR white and black, one grey, signal red only for what you touched; parties never get colours
+   TYPE Archivo wide 800 for numerals and title + Noto Sans TC for text
+   LAYOUT laptop: weights panel left (sticky), board right; phone: title, board, weights folded above it */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#666,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--soft:light-dark(#f3f3f3,#1a1a1a);--bar:light-dark(#111,#e8e8e8);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Archivo",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{border-top:10px solid var(--ink);padding-bottom:20px}
+h1{font:800 clamp(32px,5vw,52px)/1.05 "Archivo","Noto Sans TC",sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.lede{max-width:44em;margin:0;color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 24px;margin-top:24px;border-top:1px solid var(--ink);padding-top:14px}
+.figs b{display:block;font:800 clamp(24px,3vw,32px)/1.1 "Archivo",sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mute)}
+main.band{padding-top:8px}
+.grid{display:grid;gap:32px}
+@media(min-width:900px){.grid{grid-template-columns:330px minmax(0,1fr)}aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-right:6px}}
+aside details>summary{cursor:pointer;font-weight:800;font-size:18px;padding:12px 0;border-bottom:3px solid var(--ink);list-style:none}
+aside details>summary::after{content:" ▾";font-weight:400}
+aside details[open]>summary::after{content:" ▴"}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button,select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:0;min-height:44px;padding:6px 12px}
+button{cursor:pointer}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{padding:10px 0;border-bottom:1px solid var(--line)}
+.w label{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.w output{font:600 16px "Archivo",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.w.on output{color:var(--red)}
+.w p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.5}
+input[type=range]{width:100%;height:32px;accent-color:var(--ink);margin:4px 0 0}
+.w.on input[type=range]{accent-color:var(--red)}
+.filters{display:grid;gap:10px;margin-top:18px}
+.filters label{display:flex;gap:10px;align-items:center;font-size:15px;min-height:32px}
+.filters input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tools input{flex:1 1 12em}
+.status{font-size:14px;color:var(--mute);margin:6px 0 10px}
+ol.board{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.row{border-bottom:1px solid var(--line)}
+.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1.3fr) 3.2em;gap:4px 14px;align-items:center;width:100%;padding:12px 4px;cursor:pointer}
+.row>button:hover{background:var(--soft)}
+.row>button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.rk{font:800 28px/1 "Archivo",sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums;text-align:right}
+.nm{font-weight:800;font-size:17px;line-height:1.3}
+.nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.track{height:14px;background:var(--soft);position:relative}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--bar)}
+.sc{font:800 20px "Archivo",sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.flag{font-size:13px;color:var(--mute);grid-column:3/5}
+.row.thin .rk,.row.thin .sc{color:var(--mute)}
+.detail{padding:6px 4px 20px 4.2em}
+.detail table{width:100%;border-collapse:collapse;font-size:15px}
+.detail th,.detail td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.detail th:first-child,.detail td:first-child{text-align:left;white-space:normal}
+.detail thead th{font-size:13px;color:var(--mute);font-weight:400;border-bottom:1px solid var(--ink)}
+.detail td.na{color:var(--mute)}
+.detail details{margin-top:12px}
+.detail summary{cursor:pointer;font-weight:600;min-height:32px}
+.detail ul{margin:6px 0;padding-left:1.2em;font-size:14px;max-height:280px;overflow:auto}
+.detail li{margin:4px 0}
+.scroll{overflow-x:auto}
+.empty{padding:28px 4px;color:var(--mute)}
+section.notes{border-top:3px solid var(--ink)}
+.notes h2{font:800 26px/1.2 "Noto Sans TC",sans-serif;margin:0 0 14px}
+.cols{display:grid;gap:8px 40px}
+@media(min-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.notes p,.notes li{max-width:42em}
+.notes h3{font-size:17px;margin:18px 0 6px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){
+.row>button{grid-template-columns:2.4em minmax(0,1fr) 2.8em;padding:10px 2px}
+.rk{font-size:22px}
+.track{grid-column:2/3;grid-row:2}
+.sc{grid-row:1/3;grid-column:3}
+.flag{grid-column:2/4}
+.detail{padding-left:4px}
+.detail table{font-size:13px}
+.detail th,.detail td{padding:6px 4px}
+}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .35s ease}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>第 11 屆立法委員問政指標</h1>
+<p class="lede">把立法院的公開紀錄，依你設定的權重換算成排名。預設權重只是起點，不是標準答案：拉動權重滑桿，看看你在意的事情會讓順序怎麼改變。每一個數字都能展開查證。</p>
+<div class="figs" id="figs"><div><b>…</b><span>載入資料中</span></div></div>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+<aside>
+<details id="panel">
+<summary>調整權重</summary>
+<div class="presets" id="presets" role="group" aria-label="預設組合"></div>
+<div id="weights"></div>
+<div class="filters">
+<label><input type="checkbox" id="f-left"> 顯示已離職委員</label>
+<label><input type="checkbox" id="f-short"> 顯示在職未滿 90 天的委員</label>
+</div>
+</details>
+</aside>
+
+<div>
+<div class="tools">
+<input type="search" id="q" placeholder="搜尋姓名或選區" aria-label="搜尋姓名或選區">
+<select id="party" aria-label="篩選政黨"><option value="">所有政黨</option></select>
+</div>
+<p class="status" id="status"></p>
+<ol class="board" id="board"><li class="empty">載入資料中…</li></ol>
+</div>
+</div></main>
+
+<section class="band notes"><div class="wrap">
+<h2>分數怎麼算</h2>
+<div class="cols">
+<div>
+<h3>一、每項指標換算成百分位</h3>
+<p>每位委員在每項指標上，和其他委員比較，換算成 0 到 100 的百分位。50 代表剛好在中間。這樣出席率（百分比）和質詢場次（次數）才能放在一起比較。</p>
+<h3>二、次數換算成每年</h3>
+<p>遞補或中途離職的委員在職時間較短。質詢、提案這類次數都除以在職天數、換算成「每年」，避免在職越久分數越高。</p>
+<h3>三、依權重加權平均</h3>
+<p>總分是各指標百分位的加權平均。某項指標沒有資料（例如正副院長不參加委員會）時，那一項不計入，其他項的權重按比例放大。有資料的權重不到六成時，標示為「資料不足」，排在最後。</p>
+</div>
+<div>
+<h3>使用前請先知道</h3>
+<ul>
+<li>出席是指<strong>簽到</strong>，簽到後不一定留在會場；請假也算未出席。</li>
+<li>主提案數容易灌水：同一部法律可以分條提出，也可以互相列名。因此預設權重為 0。</li>
+<li>三讀數會低估：併案審查時，通常只有其中一個版本會被標為三讀。而且多數黨的提案本來就較容易通過，這個指標對多數黨有利。</li>
+<li>黨團名義的提案不算在個別委員身上。民眾黨大多以黨團提案，所以民眾黨委員在提案類指標上分數偏低，並不代表他們沒有提案。</li>
+<li>這些指標衡量的是「參與程度」，不是政策立場的好壞，也不代表品格。</li>
+<li>預設權重是一種價值判斷。你可以、也應該依自己的想法調整。</li>
+</ul>
+<h3>資料來源</h3>
+<p>立法院開放資料服務平台（委員、議案），以及歐噴公司維護的立法院 API v2（會議議事錄、質詢，CC-BY 4.0）。完整的指標定義、計算程式與已知問題，見 <a href="https://github.com/darkking566/tw-politician-ranking/blob/main/docs/data-sources.md">資料來源與指標定義</a>。</p>
+</div>
+</div>
+<footer><p id="foot"></p></footer>
+</div></section>
+
+<script>
+{
+const METRICS = [
+  {k:"committeeAtt", label:"委員會出席率", w:20, unit:"%", note:"所屬委員會開會時有簽到的比例。正副院長不適用。"},
+  {k:"plenaryAtt", label:"院會出席率", w:5, unit:"%", note:"幾乎所有人都在 92% 以上，鑑別度低，預設權重低。"},
+  {k:"oral", label:"口頭質詢", w:20, unit:"場／年", note:"有口頭質詢的會議場數（院會與委員會），只算場次，不看內容。"},
+  {k:"passed", label:"主提案三讀", w:20, unit:"件／年", note:"主提案的議案中三讀通過的件數。併案時會低估；多數黨的提案較容易通過，對多數黨有利。"},
+  {k:"sole", label:"單獨主提案", w:10, unit:"件／年", note:"提案人只有本人的議案。民眾黨多以黨團名義提案，這類提案不算在個別委員身上。"},
+  {k:"lead", label:"主提案（含共同）", w:0, unit:"件／年", note:"容易灌水，預設不計入。"},
+  {k:"cosigned", label:"連署", w:0, unit:"件／年", note:"連署門檻低，數量多不代表投入多。"},
+  {k:"cross", label:"跨黨連署率", w:5, unit:"%", note:"連署的議案中，提案人屬於其他政黨的比例。小黨天生較高。"},
+  {k:"sitIn", label:"列席其他委員會", w:5, unit:"次／年", note:"以非成員身分參加其他委員會。"},
+  {k:"pWritten", label:"院會書面質詢", w:0, unit:"件／年", note:"只有院會的書面質詢，集中在少數委員。"},
+];
+const PRESETS = {
+  "預設": Object.fromEntries(METRICS.map(m => [m.k, m.w])),
+  "出席為主": {committeeAtt:30, plenaryAtt:10},
+  "立法為主": {passed:30, sole:15, cross:5},
+  "質詢為主": {oral:30, pWritten:10, sitIn:5},
+  "全部相等": Object.fromEntries(METRICS.map(m => [m.k, 10])),
+};
+const STORE = "twpr-weights-v1";
+const MIN_DAYS = 90, MIN_COVER = 0.6;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n, d=1) => n == null ? "—" : Number(n).toLocaleString("zh-TW", {maximumFractionDigits:d, minimumFractionDigits:d});
+
+let weights = {...PRESETS["預設"]};
+try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) weights = {...weights, ...s}; } catch (e) {}
+let data = null, people = [], open = new Set();
+const $ = id => document.getElementById(id);
+
+// 各指標的原始值（換算後），沒有資料回傳 null
+function value(p, k) {
+  const v = p.v, perYear = n => p.days > 0 ? n / p.days * 365 : null;
+  switch (k) {
+    case "committeeAtt": return v.committeeNA || v.committeeAtt[1] < 10 ? null : v.committeeAtt[0] / v.committeeAtt[1] * 100;
+    case "plenaryAtt": return v.plenaryAtt[1] < 10 ? null : v.plenaryAtt[0] / v.plenaryAtt[1] * 100;
+    case "cross": return v.cross == null || v.cosigned < 20 ? null : v.cross * 100;
+    default: return perYear(v[k]);
+  }
+}
+function rawText(p, k) {
+  const v = p.v;
+  if (k === "committeeAtt") return v.committeeNA ? `不適用（${v.committeeNA}）` : `${v.committeeAtt[0]} / ${v.committeeAtt[1]} 場`;
+  if (k === "plenaryAtt") return `${v.plenaryAtt[0]} / ${v.plenaryAtt[1]} 天`;
+  if (k === "cross") return v.cross == null ? "—" : `連署 ${v.cosigned} 件`;
+  return `${v[k]} ${k === "oral" ? "場" : k === "sitIn" ? "次" : "件"}`;
+}
+
+function prepare() {
+  const pool = data.people.filter(p => p.days >= MIN_DAYS);
+  // 百分位以在職 90 天以上的委員為比較基準，篩選不會改變分數
+  const pct = {};
+  for (const m of METRICS) {
+    const vals = pool.map(p => value(p, m.k)).filter(x => x != null).sort((a, b) => a - b);
+    pct[m.k] = x => {
+      if (x == null || !vals.length) return null;
+      let lo = 0, eq = 0;
+      for (const y of vals) { if (y < x) lo++; else if (y === x) eq++; }
+      return (lo + eq / 2) / vals.length * 100;
+    };
+  }
+  people = data.people.map(p => ({...p, val: Object.fromEntries(METRICS.map(m => [m.k, value(p, m.k)])), pct: Object.fromEntries(METRICS.map(m => [m.k, pct[m.k](value(p, m.k))]))}));
+}
+
+function score() {
+  const total = METRICS.reduce((s, m) => s + (weights[m.k] || 0), 0);
+  for (const p of people) {
+    let sw = 0, sum = 0;
+    for (const m of METRICS) {
+      const w = weights[m.k] || 0;
+      if (w && p.pct[m.k] != null) { sw += w; sum += w * p.pct[m.k]; }
+    }
+    p.cover = total ? sw / total : 0;
+    p.score = sw ? sum / sw : null;
+    p.thin = p.days < MIN_DAYS || p.cover < MIN_COVER;
+  }
+  const ranked = people.filter(p => !p.thin && p.score != null).sort((a, b) => b.score - a.score);
+  let last = null, r = 0;
+  ranked.forEach((p, i) => { if (last === null || Math.abs(p.score - last) > 1e-9) r = i + 1; p.rank = r; last = p.score; });
+  for (const p of people) if (p.thin || p.score == null) p.rank = null;
+  return total;
+}
+
+function updatePresets() {
+  const cur = JSON.stringify(Object.fromEntries(METRICS.map(m => [m.k, weights[m.k] || 0])));
+  for (const b of $("presets").querySelectorAll("button")) {
+    const pr = JSON.stringify(Object.fromEntries(METRICS.map(m => [m.k, PRESETS[b.dataset.preset][m.k] || 0])));
+    b.setAttribute("aria-pressed", pr === cur);
+  }
+}
+
+function renderWeights() {
+  $("weights").innerHTML = METRICS.map(m => `<div class="w${weights[m.k] ? " on" : ""}" id="w-${m.k}">
+    <label for="r-${m.k}"><span>${m.label}</span><output id="o-${m.k}">${weights[m.k] || 0}</output></label>
+    <input type="range" id="r-${m.k}" min="0" max="30" step="1" value="${weights[m.k] || 0}">
+    <p>${m.note}</p></div>`).join("");
+  $("presets").innerHTML = Object.keys(PRESETS).map(n => `<button type="button" data-preset="${n}" aria-pressed="false">${n}</button>`).join("");
+  updatePresets();
+}
+
+function detail(p) {
+  const rows = METRICS.map(m => `<tr><td>${m.label}${weights[m.k] ? "" : "（未計入）"}</td>
+    <td>${esc(rawText(p, m.k))}</td><td>${p.val[m.k] == null ? "—" : fmt(p.val[m.k]) + " " + m.unit}</td>
+    <td class="${p.pct[m.k] == null ? "na" : ""}">${p.pct[m.k] == null ? "無資料" : fmt(p.pct[m.k], 0)}</td><td>${weights[m.k] || 0}</td></tr>`).join("");
+  const bill = n => `<li><a href="https://ppg.ly.gov.tw/ppg/bills/${esc(n)}/details">${esc(data.bills[n] || n)}</a></li>`;
+  const meet = c => { const m = data.meetings[c] || {t: c}; return `<li>${esc(m.d || "")} ${m.u ? `<a href="${esc(m.u)}">${esc(m.t)}</a>` : esc(m.t)}</li>`; };
+  const intp = i => { const q = data.interps[i] || {t: i}; return `<li>${esc(q.d || "")} ${q.u ? `<a href="${esc(q.u)}">${esc(q.t)}</a>` : esc(q.t)}</li>`; };
+  const list = (title, items, fn) => items.length ? `<details><summary>${title}（${items.length}）</summary><ul>${items.map(fn).join("")}</ul></details>` : "";
+  return `<div class="detail">
+    <p>${esc(p.party)}｜${esc(p.area)}｜在職 ${p.days} 天${p.inOffice ? "" : `（已離職${p.leave ? "：" + esc(p.leave) : ""}）`}</p>
+    <div class="scroll"><table><thead><tr><th>指標</th><th>原始紀錄</th><th>換算</th><th>百分位</th><th>權重</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${list("主提案三讀的議案", p.lists.passed, bill)}
+    ${list("缺席的委員會會議", p.lists.missed, meet)}
+    ${list("院會書面質詢", p.lists.written, intp)}
+  </div>`;
+}
+
+function render() {
+  const total = score();
+  const q = $("q").value.trim(), party = $("party").value;
+  const showLeft = $("f-left").checked, showShort = $("f-short").checked;
+  const list = people.filter(p => (showLeft || p.inOffice) && (showShort || p.days >= MIN_DAYS) && (!party || p.party === party) && (!q || p.name.includes(q) || p.area.includes(q)))
+    .sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || a.name.localeCompare(b.name, "zh-Hant"));
+  $("status").textContent = total ? `顯示 ${list.length} 位委員。排名以在職 90 天以上的委員為比較基準。` : "所有權重都是 0，請至少調高一項。";
+  $("board").innerHTML = list.length ? list.map(p => `<li class="row${p.rank ? "" : " thin"}">
+    <button type="button" data-id="${esc(p.id)}" aria-expanded="${open.has(p.id)}">
+      <span class="rk">${p.rank ?? "–"}</span>
+      <span class="nm">${esc(p.name)}<small>${esc(p.party)}｜${esc(p.area)}</small></span>
+      <span class="track" aria-hidden="true"><span class="fill" style="width:${p.score == null ? 0 : p.score.toFixed(1)}%"></span></span>
+      <span class="sc">${p.score == null ? "—" : fmt(p.score, 0)}</span>
+      ${p.rank ? "" : `<span class="flag">${p.days < MIN_DAYS ? "在職未滿 90 天，不排名" : "資料不足，不排名"}</span>`}
+    </button>${open.has(p.id) ? detail(p) : ""}</li>`).join("") : `<li class="empty">沒有符合條件的委員。</li>`;
+}
+
+function setWeight(k, val) {
+  weights[k] = val;
+  try { localStorage.setItem(STORE, JSON.stringify(weights)); } catch (e) {}
+}
+
+$("weights").addEventListener("input", e => {
+  if (e.target.type !== "range") return;
+  const k = e.target.id.slice(2), val = +e.target.value;
+  setWeight(k, val);
+  $("o-" + k).textContent = val;
+  $("w-" + k).classList.toggle("on", val > 0);
+  render();
+});
+$("weights").addEventListener("change", updatePresets);
+$("presets").addEventListener("click", e => {
+  const n = e.target.closest("button")?.dataset.preset; if (!n) return;
+  for (const m of METRICS) setWeight(m.k, PRESETS[n][m.k] || 0);
+  renderWeights(); render();
+});
+$("board").addEventListener("click", e => {
+  if (e.target.closest(".detail")) return;
+  const id = e.target.closest("button[data-id]")?.dataset.id; if (!id) return;
+  open.has(id) ? open.delete(id) : open.add(id);
+  render();
+});
+for (const id of ["q", "party", "f-left", "f-short"]) $(id).addEventListener("input", render);
+if (matchMedia("(min-width: 900px)").matches) $("panel").open = true;
+
+renderWeights();
+fetch("data/term11.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  data = d;
+  prepare();
+  const parties = [...new Set(d.people.map(p => p.party))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
+  $("party").insertAdjacentHTML("beforeend", parties.map(p => `<option>${esc(p)}</option>`).join(""));
+  const c = d.coverage || {}, day = s => s ? new Date(s).toLocaleDateString("zh-TW") : "—";
+  $("figs").innerHTML = [
+    [d.people.filter(p => p.inOffice).length, "位現任委員"],
+    [(c.committee_meetings_with_data || 0).toLocaleString(), "場委員會會議有出席紀錄"],
+    [(c.plenary_days_with_data || 0).toLocaleString(), "個院會會議日"],
+    [day(d.fetched.lyapi || d.fetched.ly), "資料抓取日期"],
+  ].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  $("foot").textContent = `委員會會議 ${c.committee_meetings_with_data} / ${c.committee_meetings} 場、院會會議日 ${c.plenary_days_with_data} / ${c.plenary_days} 天有出席名單；其餘多為公報尚未刊登的近期會議，不列入計算。政黨刻意不以顏色區分。`;
+  render();
+}).catch(err => { $("board").innerHTML = `<li class="empty">資料載入失敗（${esc(err.message)}）。請確認 data/term11.json 與本頁放在一起。</li>`; });
+}
+</script>
+</body>
+</html>
