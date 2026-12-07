@@ -26,6 +26,9 @@ a{color:inherit;text-underline-offset:3px}
 header.band{border-top:10px solid var(--ink);padding-bottom:20px}
 h1{font:800 clamp(32px,5vw,52px)/1.05 "Archivo","Noto Sans TC",sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
 .lede{max-width:44em;margin:0;color:var(--ink)}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.terms a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--ink);text-decoration:none;font-weight:600}
+.terms a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 24px;margin-top:24px;border-top:1px solid var(--ink);padding-top:14px}
 .figs b{display:block;font:800 clamp(24px,3vw,32px)/1.1 "Archivo",sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
 .figs span{font-size:14px;color:var(--mute)}
@@ -77,6 +80,12 @@ ol.board{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
 .detail summary{cursor:pointer;font-weight:600;min-height:32px}
 .detail ul{margin:6px 0;padding-left:1.2em;font-size:14px;max-height:280px;overflow:auto}
 .detail li{margin:4px 0}
+.detail h3{font-size:16px;margin:20px 0 4px}
+.detail .note{font-size:13px;color:var(--mute);margin:2px 0}
+.detail .events{max-height:none}
+.detail .events li{margin:10px 0}
+.detail .events li.overturned{color:var(--mute)}
+.detail .events li.overturned b{text-decoration:line-through}
 .scroll{overflow-x:auto}
 .empty{padding:28px 4px;color:var(--mute)}
 section.notes{border-top:3px solid var(--ink)}
@@ -101,7 +110,11 @@ footer{font-size:14px;color:var(--mute)}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>第 11 屆立法委員問政指標</h1>
+<h1 id="title">第 11 屆立法委員問政指標</h1>
+<div class="terms" id="terms" role="group" aria-label="屆別">
+<a href="#term-11" data-term="11">第 11 屆（2024–2028）</a>
+<a href="#term-10" data-term="10">第 10 屆（2020–2024）</a>
+</div>
 <p class="lede">把立法院的公開紀錄，依你設定的權重換算成排名。預設權重只是起點，不是標準答案：拉動權重滑桿，看看你在意的事情會讓順序怎麼改變。每一個數字都能展開查證。</p>
 <div class="figs" id="figs"><div><b>…</b><span>載入資料中</span></div></div>
 </div></header>
@@ -276,6 +289,18 @@ function renderWeights() {
   updatePresets();
 }
 
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";
+const EVENT_STATUS = {final: "已確定", substantiated: "調查成立", verified: "已查證", overturned: "已撤銷"};
+const RESPONSE_STATE = {provided: "當事人已回應", requested_no_reply: "已請當事人回應，尚未回覆"};
+function eventList(events) {
+  const head = `<h3>事件紀錄（不計分）</h3><p class="note">只收錄符合<a href="https://github.com/darkking566/tw-politician-ranking/blob/main/docs/event-criteria.md">收錄標準</a>、經兩人審核並請當事人回應過的事件。事件不影響上方分數。</p>`;
+  if (!events.length) return head + `<p class="note">目前沒有收錄的事件。</p>`;
+  return head + `<ul class="events">${events.map(e => `<li${e.status === "overturned" ? ' class="overturned"' : ""}>
+    <b>${esc(e.date)} ${esc(e.title)}</b>（${esc(EVENT_STATUS[e.status] || e.status)}）<br>${esc(e.summary)}
+    <br>證據：${e.evidence.map(v => `<a href="${esc(safeUrl(v.url))}">${esc(v.title)}</a>${v.archived_url ? `（<a href="${esc(safeUrl(v.archived_url))}">備份</a>）` : ""}`).join("、")}
+    <br>${esc(RESPONSE_STATE[e.response.state] || "")}${e.response.summary ? `：${esc(e.response.summary)}` : ""}</li>`).join("")}</ul>`;
+}
+
 function detail(p) {
   const rows = METRICS.map(m => `<tr><td>${m.label}${weights[m.k] ? "" : "（未計入）"}</td>
     <td>${esc(rawText(p, m.k))}</td><td>${p.val[m.k] == null ? "—" : fmt(p.val[m.k]) + " " + m.unit}</td>
@@ -285,13 +310,14 @@ function detail(p) {
   const intp = i => { const q = data.interps[i] || {t: i}; return `<li>${esc(q.d || "")} ${q.u ? `<a href="${esc(q.u)}">${esc(q.t)}</a>` : esc(q.t)}</li>`; };
   const list = (title, items, fn) => items.length ? `<details><summary>${title}（${items.length}）</summary><ul>${items.map(fn).join("")}</ul></details>` : "";
   return `<div class="detail">
-    <p>${esc(p.party)}｜${esc(p.area)}｜在職 ${p.days} 天${p.inOffice ? "" : `（已離職${p.leave ? "：" + esc(p.leave) : ""}）`}</p>
+    <p>${esc(p.party)}｜${esc(p.area)}｜在職 ${p.days} 天${p.leave ? `（已離職：${esc(p.leave)}）` : p.inOffice ? "" : "（任期結束）"}</p>
     <div class="scroll"><table><thead><tr><th>指標</th><th>原始紀錄</th><th>換算</th><th>百分位</th><th>權重</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${list("主提案三讀的議案", p.lists.passed, bill)}
     ${list("主提案併案三讀的議案", p.lists.merged, bill)}
     ${list("未請假而缺席的委員會會議", p.lists.missed, meet)}
     ${list("請假的委員會會議", p.lists.onLeave, meet)}
     ${list("院會書面質詢", p.lists.written, intp)}
+    ${eventList(p.events || [])}
   </div>`;
 }
 
@@ -299,7 +325,7 @@ function render() {
   const total = score();
   const q = $("q").value.trim(), party = $("party").value;
   const showLeft = $("f-left").checked, showShort = $("f-short").checked;
-  const list = people.filter(p => (showLeft || p.inOffice) && (showShort || p.days >= MIN_DAYS) && (!party || p.party === party) && (!q || p.name.includes(q) || p.area.includes(q)))
+  const list = people.filter(p => (showLeft || !p.leave) && (showShort || p.days >= MIN_DAYS) && (!party || p.party === party) && (!q || p.name.includes(q) || p.area.includes(q)))
     .sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || a.name.localeCompare(b.name, "zh-Hant"));
   $("status").textContent = total ? `顯示 ${list.length} 位委員。排名以在職 90 天以上的委員為比較基準。` : "所有權重都是 0，請至少調高一項。";
   $("board").innerHTML = list.length ? list.map(p => `<li class="row${p.rank ? "" : " thin"}">
@@ -347,21 +373,38 @@ $("f-leave").addEventListener("input", () => {
 if (matchMedia("(min-width: 900px)").matches) $("panel").open = true;
 
 renderWeights();
-fetch("data/term11.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+// 屆別以網址 #term-10 切換
+const TERMS = ["11", "10"];
+function load() {
+  const m = location.hash.match(/^#term-(\d+)$/);
+  const term = m && TERMS.includes(m[1]) ? m[1] : TERMS[0];
+  for (const a of $("terms").querySelectorAll("a")) {
+    if (a.dataset.term === term) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+  $("title").textContent = `第 ${term} 屆立法委員問政指標`;
+  $("board").innerHTML = `<li class="empty">載入資料中…</li>`;
+  open = new Set();
+  fetch(`data/term${term}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => show(d))
+    .catch(err => { $("board").innerHTML = `<li class="empty">資料載入失敗（${esc(err.message)}）。請確認 data/term${term}.json 與本頁放在一起。</li>`; });
+}
+function show(d) {
   data = d;
   prepare();
   const parties = [...new Set(d.people.map(p => p.party))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
-  $("party").insertAdjacentHTML("beforeend", parties.map(p => `<option>${esc(p)}</option>`).join(""));
+  $("party").innerHTML = `<option value="">所有政黨</option>` + parties.map(p => `<option>${esc(p)}</option>`).join("");
   const c = d.coverage || {}, day = s => s ? new Date(s).toLocaleDateString("zh-TW") : "—";
   $("figs").innerHTML = [
-    [d.people.filter(p => p.inOffice).length, "位現任委員"],
+    d.people.some(p => p.inOffice) ? [d.people.filter(p => p.inOffice).length, "位現任委員"] : [d.people.length, "位委員（任期已結束）"],
     [(c.committee_meetings_with_data || 0).toLocaleString(), "場委員會會議有出席紀錄"],
     [(c.plenary_days_with_data || 0).toLocaleString(), "個院會會議日"],
     [day(d.fetched.lyapi || d.fetched.ly), "資料抓取日期"],
   ].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
   $("foot").textContent = `委員會會議 ${c.committee_meetings_with_data} / ${c.committee_meetings} 場、院會會議日 ${c.plenary_days_with_data} / ${c.plenary_days} 天有出席名單；其餘多為公報尚未刊登的近期會議，不列入計算。政黨刻意不以顏色區分。`;
   render();
-}).catch(err => { $("board").innerHTML = `<li class="empty">資料載入失敗（${esc(err.message)}）。請確認 data/term11.json 與本頁放在一起。</li>`; });
+}
+addEventListener("hashchange", load);
+load();
 }
 </script>
 </body>

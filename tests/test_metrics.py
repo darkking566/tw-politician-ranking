@@ -209,6 +209,27 @@ class HelperTest(unittest.TestCase):
         self.assertEqual(bm.cjk_key(INDIG_LY), bm.cjk_key(INDIG_BILL))
         self.assertEqual(bm.cjk_key(f"黃{FW}仁"), "黃仁")
 
+    def test_split_repairs_broken_separators(self):
+        # 兩字姓名被拆開、原住民族名的羅馬拼音被拆開
+        self.assertEqual(bm.split_names(f"楊{SEP}曜{SEP}王小明{SEP}"), ["楊曜", "王小明"])
+        self.assertEqual(bm.split_names(f"鄭天財Sra{SEP}Kacaw{SEP}"), ["鄭天財Sra Kacaw"])
+
+    def test_fuzzy_match(self):
+        legs = [legislator("王婉諭", "時代力量", "時代力量"), legislator("謝衣鳯", "中國國民黨", "中國國民黨"),
+                legislator("王美惠", "民主進步黨", "民主進步黨"), legislator("王美玲", "民主進步黨", "民主進步黨"),
+                legislator("楊曜", "民主進步黨", "民主進步黨")]
+        m = bm.Matcher(legs)
+        self.assertEqual(m.lookup("王琬諭")["name"], "王婉諭")          # 錯字
+        self.assertEqual(m.lookup("謝衣\ue93f")["name"], "謝衣鳯")      # 私用區亂碼
+        self.assertIsNone(m.lookup("王美華"))                            # 兩位候選人，不猜
+        self.assertIsNone(m.lookup("楊耀"))                              # 兩字姓名不容錯
+        self.assertEqual(m.fuzzy, {"王琬諭": "王婉諭", "謝衣\ue93f": "謝衣鳯"})
+
+    def test_caucus_name_in_proposer_field_is_skipped(self):
+        m = bm.Matcher([legislator("王小明", "中國國民黨", "中國國民黨")])
+        self.assertEqual(m.resolve(f"時代力量立法院黨團{SEP}"), [])
+        self.assertEqual(dict(m.unmatched), {})
+
     def test_minutes_date(self):
         self.assertEqual(lm._minutes_date("中華民國115年10月27日（星期二）"), "2026-10-27")
         self.assertIsNone(lm._minutes_date(""))

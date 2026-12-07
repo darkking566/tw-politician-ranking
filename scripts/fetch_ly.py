@@ -21,10 +21,14 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://data.ly.gov.tw/odw"
 USER_AGENT = "tw-politician-ranking/0.1 (open data research)"
 
+CURRENT_TERM = "11"
 # 資料集編號 -> (輸出檔名, API 參數)。參數空字串代表不篩選。
+# 委員資料：當屆用資料集 9，歷屆用資料集 16（兩者欄位相同）
+LEGISLATORS_CURRENT = (9, "legislators", {"name": "", "sex": "", "party": "", "partyGroup": "",
+                                          "areaName": "", "committee": ""})
+LEGISLATORS_PAST = (16, "legislators", {"term": "{term}", "name": "", "sex": "", "party": "",
+                                        "partyGroup": "", "areaName": ""})
 DATASETS = {
-    9: ("legislators", {"name": "", "sex": "", "party": "", "partyGroup": "",
-                        "areaName": "", "committee": ""}),
     20: ("bills", {"term": "{term}", "sessionPeriod": "", "sessionTimes": "",
                    "meetingTimes": "", "billName": "", "billOrg": "",
                    "billProposer": "", "billCosignatory": ""}),
@@ -40,7 +44,7 @@ def fetch_json(url, retries=4):
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=180) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-            if not isinstance(data, dict) or "dataList" not in data:
+            if not isinstance(data, dict) or not ("dataList" in data or "jsonList" in data):
                 raise ValueError(f"非預期的回傳格式：{str(data)[:200]}")
             return data
         except Exception as exc:  # noqa: BLE001 - 網路錯誤種類多，統一重試
@@ -59,13 +63,15 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     meta = {"term": args.term, "fetched_at": datetime.now(timezone.utc).isoformat(), "sources": {}}
 
-    for ds_id, (name, params) in DATASETS.items():
+    legislators = LEGISLATORS_CURRENT if args.term == CURRENT_TERM else LEGISLATORS_PAST
+    datasets = {legislators[0]: legislators[1:], **DATASETS}
+    for ds_id, (name, params) in datasets.items():
         query = {k: v.format(term=args.term) for k, v in params.items()}
         query["fileType"] = "json"
         url = f"{BASE}/ID{ds_id}Action.action?{urllib.parse.urlencode(query)}"
         print(f"下載資料集 {ds_id}（{name}）…")
         data = fetch_json(url)
-        rows = data["dataList"]
+        rows = data.get("dataList") or data.get("jsonList") or []
         (out_dir / f"{name}.json").write_text(
             json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
         meta["sources"][name] = {

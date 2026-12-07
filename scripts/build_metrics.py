@@ -21,8 +21,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PASSED_STATUS = "三讀"
 # 提案單位中的黨團名稱 → 委員資料的黨團（partyGroup）
-CAUCUS_NAMES = {"台灣民眾黨": "台灣民眾黨", "國民黨": "中國國民黨", "中國國民黨": "中國國民黨",
-                "民進黨": "民主進步黨", "民主進步黨": "民主進步黨"}
+# 其他黨團（例如時代力量）名稱與 partyGroup 相同時直接對應
+CAUCUS_NAMES = {"國民黨": "中國國民黨", "民進黨": "民主進步黨"}
+# 官方委員資料中的錯誤，依屆別更正：(屆別, 官方寫法) → 正確姓名
+NAME_CORRECTIONS = {("10", "游毓蘭"): "葉毓蘭"}
+# 各屆任期結束日：歷屆資料的委員多半沒有離職日期，在職天數算到任期結束為止
+TERM_END = {"9": date(2020, 1, 31), "10": date(2024, 1, 31), "11": date(2028, 1, 31)}
 WITHDRAWN_STATUSES = {"撤案", "同意撤回"}
 
 
@@ -33,13 +37,27 @@ def normalize(name):
 
 def cjk_key(name):
     """取開頭的中文部分作為比對鍵（原住民委員兩個資料集的族名寫法不一致）。"""
-    m = re.match(r"[㐀-鿿豈-﫿]+", normalize(name))
+    # 含私用區字元：舊資料中的罕見字（例如鳯、崐）常被存成私用區字元
+    m = re.match(r"[\u3400-\u9fff\uf900-\ufaff\ue000-\uf8ff]+", normalize(name))
     return m.group(0) if m else normalize(name)
 
 
 def split_names(field):
-    """提案人、連署人欄位以兩個以上全形空白分隔；兩字姓名中間另有一個全形空白。"""
-    return [p for p in (s.strip() for s in re.split(r"[　 ]{2,}", field or "")) if p]
+    """提案人、連署人欄位以兩個以上全形空白分隔；兩字姓名中間另有一個全形空白。
+
+    舊資料偶有分隔錯誤：兩字姓名的兩個字被拆開（「楊」「曜」），
+    或原住民族名的羅馬拼音被拆成獨立一項（「鄭天財Sra」「Kacaw」），在此合併回去。
+    """
+    tokens = [p for p in (s.strip() for s in re.split(r"[\u3000 ]{2,}", field or "")) if p]
+    merged = []
+    for t in tokens:
+        if merged and re.fullmatch(r"[A-Za-z\u2027\u00b7\u30fb ]+", t):
+            merged[-1] += " " + t
+        elif merged and len(t) == 1 and len(normalize(merged[-1])) == 1:
+            merged[-1] += t
+        else:
+            merged.append(t)
+    return merged
 
 
 def slugify(ename, fallback):
@@ -59,12 +77,35 @@ class Matcher:
         if len(self.by_key) != len(legislators):
             sys.exit("錯誤：委員中文姓名有重複，無法唯一比對")
         self.unmatched = defaultdict(int)
+        self.fuzzy = {}  # 容錯比對的紀錄：原始寫法 → 對應到的委員
+
+    def lookup(self, raw_name):
+        key = cjk_key(raw_name)
+        leg = self.by_key.get(key)
+        if leg is not None:
+            return leg
+        if raw_name in self.fuzzy:
+            return self.by_key[cjk_key(self.fuzzy[raw_name])]
+        # 容錯比對：長度相同、只差一個字，且只對得到唯一一位委員。
+        # 用來處理錯字（王琬諭→王婉諭）、異體字（寶／寳）與私用區亂碼。
+        # 兩字姓名風險較高，只在含私用區字元時才容錯。
+        has_pua = re.search(r"[\ue000-\uf8ff]", key) is not None
+        if len(key) < 3 and not has_pua:
+            return None
+        cands = [k for k in self.by_key
+                 if len(k) == len(key) and sum(a != b for a, b in zip(k, key)) == 1]
+        if len(cands) == 1:
+            self.fuzzy[raw_name] = self.by_key[cands[0]]["name"]
+            return self.by_key[cands[0]]
+        return None
 
     def resolve(self, field):
         """把提案人或連署人欄位轉成委員列表。"""
         result = []
         for raw_name in split_names(field):
-            leg = self.by_key.get(cjk_key(raw_name))
+            if raw_name.endswith("黨團"):
+                continue  # 黨團名稱誤放在提案人欄位，由提案單位判斷
+            leg = self.lookup(raw_name)
             if leg is not None:
                 result.append(leg)
                 continue
@@ -104,8 +145,16 @@ def build(term, root=ROOT):
     load = lambda n: json.loads((raw_dir / f"{n}.json").read_text(encoding="utf-8"))
     meta = load("_meta")
     fetched_on = datetime.fromisoformat(meta["fetched_at"]).date()
+    # 計算在職天數的截止日：任期已結束的屆別算到任期結束
+    cutoff = min(fetched_on, TERM_END.get(str(term), fetched_on))
 
     legislators = [l for l in load("legislators") if l["term"] == term]
+    corrections = []
+    for l in legislators:
+        fixed = NAME_CORRECTIONS.get((term, l["name"]))
+        if fixed:
+            corrections.append({"official": l["name"], "corrected": fixed})
+            l["name"] = fixed
     matcher = Matcher(legislators)
 
     # 去除重複議案
@@ -142,6 +191,7 @@ def build(term, root=ROOT):
     })
     caucus_bills = 0
     unattributed = 0
+    caucus_groups = {l["partyGroup"] for l in legislators}
     caucus_counts = defaultdict(lambda: {"bills": 0, "passed": 0, "undated": 0})
     caucus_outcomes = defaultdict(dict)
 
@@ -159,7 +209,9 @@ def build(term, root=ROOT):
                 from_org = bool(proposers)
         if not proposers:
             m = re.match(r"本院(.+?)黨團$", org)
-            group = CAUCUS_NAMES.get(m.group(1)) if m else None
+            group = CAUCUS_NAMES.get(m.group(1), m.group(1)) if m else None
+            if group not in caucus_groups:
+                group = None
             if group:
                 # 黨團提案：平均分給提案當時在職的黨團成員
                 caucus_counts[group]["bills"] += 1
@@ -240,11 +292,11 @@ def build(term, root=ROOT):
             "party": l["party"],
             "party_group": l["partyGroup"],
             "area": l["areaName"],
-            "in_office": l["leaveFlag"] == "否",
+            "in_office": l["leaveFlag"] == "否" and cutoff == fetched_on,
             "onboard_date": start.isoformat() if start else None,
             "leave_date": end.isoformat() if end else None,
             "leave_reason": l["leaveReason"] or None,
-            "days_in_office": ((end or fetched_on) - start).days if start else None,
+            "days_in_office": (min(end or cutoff, cutoff) - start).days if start else None,
             "committees": [c for c in l["committee"].split(";") if c],
             "metrics": {
                 "bills_lead": {"count": len(s["lead"]), "bill_nos": sorted(s["lead"])},
@@ -296,6 +348,8 @@ def build(term, root=ROOT):
             "interpellation_replies": len(replies),
             "attendance_coverage": lyapi_coverage,
             "unmatched_names": dict(matcher.unmatched),
+            "fuzzy_matched_names": matcher.fuzzy,
+            "name_corrections": corrections,
         },
         "legislators": out,
     }

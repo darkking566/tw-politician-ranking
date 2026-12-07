@@ -10,9 +10,43 @@
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+
+def load_events(events_dir):
+    """讀取 data/events/ 中通過驗證的事件，依 politician_id 分組。
+
+    事件只做時間軸呈現，不計分。驗證失敗的事件一律不輸出，避免未審核的內容上線。
+    """
+    from jsonschema import Draft202012Validator, FormatChecker
+    from validate_events import SCHEMA, check_rules
+
+    validator = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+    by_person, rejected = {}, []
+    for path in sorted(Path(events_dir).rglob("*.json")):
+        event = json.loads(path.read_text(encoding="utf-8"))
+        if any(validator.iter_errors(event)) or check_rules(event):
+            rejected.append(path.name)
+            continue
+        by_person.setdefault(event["politician_id"], []).append({
+            "id": event["id"],
+            "date": event["date"],
+            "category": event["category"],
+            "type": event["type"],
+            "title": event["title"],
+            "summary": event["summary"],
+            "status": event["status"],
+            "response": event["response"],
+            "evidence": [{k: e[k] for k in ("kind", "title", "publisher", "date", "url", "archived_url") if k in e}
+                         for e in event["evidence"]],
+        })
+    for events in by_person.values():
+        events.sort(key=lambda e: e["date"], reverse=True)
+    return by_person, rejected
 
 
 def main():
@@ -37,6 +71,10 @@ def main():
         q["質詢編號"]: {"t": q.get("事由", "")[:120], "d": q.get("刊登日期"), "u": q.get("來源PDF")}
         for q in json.loads((raw_api / "interpellations.json").read_text(encoding="utf-8"))
     }
+
+    events, rejected = load_events(ROOT / "data" / "events")
+    if rejected:
+        print(f"警告：{len(rejected)} 筆事件未通過驗證，未輸出：{', '.join(rejected)}")
 
     used_bills, used_meets, used_interps = set(), set(), set()
     people = []
@@ -83,6 +121,7 @@ def main():
             },
             "partyGroup": l["party_group"],
             "lists": {"passed": passed, "merged": merged, "missed": missed, "onLeave": on_leave, "written": written},
+            "events": events.get(l["id"], []),
         })
 
     out = {

@@ -14,7 +14,7 @@
 
 | 檔案 | 資料集 | 內容 |
 |---|---|---|
-| `legislators.json` | [9 當屆委員資料](https://data.ly.gov.tw/getds.action?id=9) | 姓名、黨籍、選區、委員會、到職與離職日期 |
+| `legislators.json` | 當屆用 [9 當屆委員資料](https://data.ly.gov.tw/getds.action?id=9)，過去屆別用 [16 歷屆委員資料](https://data.ly.gov.tw/getds.action?id=16) | 姓名、黨籍、選區、委員會、到職與離職日期 |
 | `bills.json` | [20 議案提案](https://data.ly.gov.tw/getds.action?id=20) | 議案編號、提案人、連署人、議案狀態 |
 | `interpellation_replies.json` | [1 質詢事項（行政院答復部分）](https://data.ly.gov.tw/getds.action?id=1) | 行政院送交的書面質詢答復清單 |
 
@@ -91,7 +91,16 @@ python3 scripts/build_metrics.py --term 11                  # 產生 data/metric
    - 原住民委員的族名寫法在不同資料集不同（例如「Saidhai Tahovecahe」與「Saidhai‧Tahovecahe」）
    - 偶有兩個姓名未分隔而黏在一起
 
-   比對時以姓名開頭的中文部分為準，黏在一起的會嘗試拆成已知姓名。比對不到的姓名會列在輸出的 `summary.unmatched_names`。
+   - 第 10 屆另有錯字、異體字（寶／寳）與造字區字元（Unicode 私用區）
+
+   比對規則：
+   - 以姓名開頭的中文部分為準。
+   - 黏在一起的姓名會嘗試拆成已知姓名；被錯誤拆開的姓名（例如原住民族名中間多了分隔）會嘗試合併回去。
+   - 仍比對不到時，若只差一個字、且只有**唯一**一位同屆委員符合（姓名至少 3 字，或含造字區字元），就視為同一人，並列在 `summary.fuzzy_matched_names` 供人工檢查；有兩位以上候選時不猜。
+   - 「某某黨團」不是委員，直接略過。
+   - 官方名單本身的錯字以 `NAME_CORRECTIONS` 修正並列在 `summary.name_corrections`（目前只有第 10 屆「游毓蘭」→「葉毓蘭」）。
+
+   比對不到的姓名會列在輸出的 `summary.unmatched_names`。
 8. **約 1,000 件議案的「提案人」欄位空白。**
    其中 391 件是委員提案，提案單位有寫委員姓名，已用提案單位補回（見 `bills_lead_from_org`）；
    446 件是黨團提案（民眾黨 376 件、國民黨 62 件、民進黨 8 件），以「黨團提案（分攤）」指標呈現；其餘為政府提案。
@@ -102,6 +111,9 @@ python3 scripts/build_metrics.py --term 11                  # 產生 data/metric
    公報刊登需要時間，最近幾週的會議通常還沒有議事錄。沒有出席名單的會議日或會議**不列入計算**（不當作全員缺席），涵蓋率記錄在輸出的 `summary.attendance_coverage`。
 10. **院會議事錄只記錄一天。**
     一次院會常跨兩天，議事錄只記錄其中一天的出席名單，因此以會議列表的每日名單為主，議事錄只用來補足空白的日子。
+
+11. **過去屆別的委員資料沒有離職日期。**
+    歷屆委員資料（資料集 16）只有「是否離職」，沒有屆期結束日，因此在職天數以屆期結束日（第 10 屆為 2024-01-31）截止。
 
 ## 4. 委員識別碼
 

@@ -83,6 +83,12 @@ def check_rules(event):
     if not set(review["approved_by"]) - {review["submitted_by"]}:
         errors.append("至少需要一位非提交者的審核者")
 
+    urls = [e.get(k) for e in event["evidence"] for k in ("url", "archived_url")]
+    urls.append(event["response"].get("source_url"))
+    for url in filter(None, urls):
+        if not url.lower().startswith(("https://", "http://")):
+            errors.append(f"連結必須是 http(s) 網址：{url}")
+
     if not event["id"].startswith(event["date"]):
         errors.append("id 必須以事件日期開頭")
 

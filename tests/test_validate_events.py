@@ -39,6 +39,28 @@ class ValidateEventsTest(unittest.TestCase):
         e.update(category="consistency", type="double_standard")
         self.assertTrue(any("兩段" in x for x in ve.check_rules(e)))
 
+    def test_links_must_be_http(self):
+        e = copy.deepcopy(EXAMPLE)
+        e["evidence"][0]["url"] = "javascript:alert(1)"
+        self.assertTrue(any("http(s)" in x for x in ve.check_rules(e)))
+
+
+class LoadEventsTest(unittest.TestCase):
+    def test_only_valid_events_are_published(self):
+        import tempfile
+        import build_site_data as bsd
+        bad = copy.deepcopy(EXAMPLE)
+        bad["id"] = "2025-04-16-bad"
+        bad["date"] = "2025-04-16"
+        bad["response"] = {"state": "not_requested"}
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "good.json").write_text(json.dumps(EXAMPLE, ensure_ascii=False), encoding="utf-8")
+            Path(tmp, "bad.json").write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
+            events, rejected = bsd.load_events(tmp)
+        self.assertEqual(rejected, ["bad.json"])
+        self.assertEqual([e["id"] for e in events["example-legislator"]], [EXAMPLE["id"]])
+        self.assertNotIn("review", events["example-legislator"][0])
+
 
 if __name__ == "__main__":
     unittest.main()

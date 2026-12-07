@@ -1,6 +1,6 @@
 {
  "term": "11",
- "generated_at": "2026-12-07T07:39:12.385059+00:00",
+ "generated_at": "2026-12-07T07:45:07.070446+00:00",
  "source": {
   "ly_open_data": {
    "term": "11",
@@ -75,7 +75,9 @@
    "plenary_days_with_leave_list": 114,
    "plenary_written_interpellations": 276
   },
-  "unmatched_names": {}
+  "unmatched_names": {},
+  "fuzzy_matched_names": {},
+  "name_corrections": []
  },
  "legislators": [
   {

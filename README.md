@@ -14,7 +14,9 @@
 - [x] 資料驗證腳本：`scripts/validate_events.py`
 - [x] 立法院開放資料抓取：提案、連署、三讀、跨黨連署、書面質詢答復（[資料來源與指標定義](docs/data-sources.md)）
 - [x] 出席率與質詢：院會、委員會出席率，列席、口頭與書面質詢（資料來自立法院 API v2）
-- [ ] 質詢內容評分準則
+- [x] 第 10、11 屆資料（網頁可切換屆別）
+- [~] 質詢內容評分準則：[v0.1 試評](docs/interpellation-rubric.md)，尚待人工第二評分者，**未計入排名**
+- [x] 事件時間軸：網頁只顯示通過驗證的事件，不計分；目前沒有收錄任何事件
 - [x] 可調權重的網頁：`web/`
 
 ## 產生立委指標
@@ -56,7 +58,13 @@ cd web && python3 -m http.server 8000          # 開啟 http://localhost:8000
 ## 提交事件
 
 1. 閱讀[收錄標準](docs/event-criteria.md)，確認事件達到收錄門檻
-2. 參考 [examples/events/](examples/events/) 的格式（範例為虛構資料），新增檔案到 `data/events/<politician_id>/`
+2. 產生草稿，再依[範例](examples/events/)（虛構資料）填寫，存到 `data/events/<politician_id>/`：
+
+   ```bash
+   python3 scripts/new_event.py 委員姓名 2025-04-15 false_statement --term 11 > 草稿.json
+   ```
+
+   請當事人回應、兩位審核者核准之前，驗證不會通過，網頁也不會顯示。
 3. 執行驗證：
 
    ```bash
@@ -65,5 +73,6 @@ cd web && python3 -m http.server 8000          # 開啟 http://localhost:8000
    ```
 
 4. 送出 Pull Request，需經兩位審核者核准
+5. 合併後執行 `scripts/build_site_data.py`，事件才會出現在網頁的委員明細中
 
 發現錯誤請使用 Issue 的「更正申請」範本。
