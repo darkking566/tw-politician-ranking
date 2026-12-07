@@ -12,9 +12,20 @@
 - [x] 事件收錄標準草案：[docs/event-criteria.md](docs/event-criteria.md)
 - [x] 事件資料格式：[schema/event.schema.json](schema/event.schema.json)
 - [x] 資料驗證腳本：`scripts/validate_events.py`
-- [ ] 立法院開放資料抓取（出席、提案、質詢）
+- [x] 立法院開放資料抓取：提案、連署、三讀、跨黨連署、書面質詢答復（[資料來源與指標定義](docs/data-sources.md)）
+- [ ] 出席率（官方開放資料沒有，需要解析公報全文）
 - [ ] 質詢內容評分準則
 - [ ] 可調權重的網頁
+
+## 產生立委指標
+
+```bash
+pip install -r requirements.txt
+python3 scripts/fetch_ly.py --term 11
+python3 scripts/build_metrics.py --term 11
+```
+
+結果在 `data/metrics/term11.json`。使用前請先讀[各指標的限制](docs/data-sources.md#2-指標定義)。
 
 ## 提交事件
 

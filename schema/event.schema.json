@@ -31,7 +31,7 @@
       "pattern": "^\\d+\\.\\d+$"
     },
     "politician_id": {
-      "description": "對應 data/politicians.json 中的 id",
+      "description": "對應 data/metrics/term*.json 中委員的 id",
       "type": "string",
       "pattern": "^[a-z0-9-]+$"
     },
