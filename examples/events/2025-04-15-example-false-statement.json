@@ -1,0 +1,38 @@
+{
+  "id": "2025-04-15-example-false-statement",
+  "criteria_version": "0.1",
+  "politician_id": "example-legislator",
+  "date": "2025-04-15",
+  "category": "honesty",
+  "type": "false_statement",
+  "title": "質詢時引用錯誤的失業率數字",
+  "summary": "【虛構範例】於委員會質詢時表示某年失業率為 8%，經事實查核機構比對主計總處統計，實際數字為 3.7%，判定為錯誤。",
+  "status": "verified",
+  "evidence": [
+    {
+      "kind": "official_record",
+      "title": "【虛構範例】立法院公報 委員會紀錄",
+      "publisher": "立法院",
+      "reference": "第 OOO 卷第 OO 期，第 OO 頁",
+      "date": "2025-04-15",
+      "url": "https://example.org/gazette",
+      "archived_url": "https://web.archive.org/web/2025/https://example.org/gazette"
+    },
+    {
+      "kind": "fact_check",
+      "title": "【虛構範例】查核報告",
+      "publisher": "某 IFCN 認證查核機構",
+      "date": "2025-04-20",
+      "url": "https://example.org/factcheck",
+      "archived_url": "https://web.archive.org/web/2025/https://example.org/factcheck"
+    }
+  ],
+  "response": {
+    "state": "requested_no_reply",
+    "requested_on": "2025-04-22"
+  },
+  "review": {
+    "submitted_by": "reviewer-a",
+    "approved_by": ["reviewer-b", "reviewer-c"]
+  }
+}
