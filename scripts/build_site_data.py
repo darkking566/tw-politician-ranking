@@ -43,6 +43,8 @@ def main():
     for l in metrics["legislators"]:
         m = l["metrics"]
         passed = m["bills_lead_passed"]["bill_nos"]
+        merged = m["bills_lead_merged_passed"]["bill_nos"]
+        used_bills.update(merged)
         missed = m["committee_attendance"]["missed_meetings"]
         written = m["plenary_written_interpellations"]["ids"]
         used_bills.update(passed)
@@ -62,6 +64,9 @@ def main():
                 "plenaryAtt": [m["plenary_attendance"]["attended"], m["plenary_attendance"]["expected"]],
                 "oral": m["oral_interpellations"]["count"],
                 "passed": m["bills_lead_passed"]["count"],
+                "mergedPassed": m["bills_lead_merged_passed"]["count"],
+                "caucus": m["caucus_bills_share"],
+                "caucusPassed": m["caucus_passed_share"],
                 "sole": m["bills_lead_sole"]["count"],
                 "lead": m["bills_lead"]["count"],
                 "cosigned": m["bills_cosigned"]["count"],
@@ -69,7 +74,8 @@ def main():
                 "sitIn": m["committee_sit_in"]["count"],
                 "pWritten": m["plenary_written_interpellations"]["count"],
             },
-            "lists": {"passed": passed, "missed": missed, "written": written},
+            "partyGroup": l["party_group"],
+            "lists": {"passed": passed, "merged": merged, "missed": missed, "written": written},
         })
 
     out = {
@@ -79,6 +85,7 @@ def main():
             "lyapi": (metrics["source"]["lyapi"] or {}).get("fetched_at"),
         },
         "coverage": metrics["summary"]["attendance_coverage"],
+        "caucusBills": metrics["summary"]["caucus_bills"],
         "people": people,
         "bills": {k: bill_names.get(k, "") for k in sorted(used_bills)},
         "meetings": {k: meetings.get(k, {"t": k}) for k in sorted(used_meets)},

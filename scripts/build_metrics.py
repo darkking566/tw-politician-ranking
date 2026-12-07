@@ -20,6 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 PASSED_STATUS = "三讀"
+# 提案單位中的黨團名稱 → 委員資料的黨團（partyGroup）
+CAUCUS_NAMES = {"台灣民眾黨": "台灣民眾黨", "國民黨": "中國國民黨", "中國國民黨": "中國國民黨",
+                "民進黨": "民主進步黨", "民主進步黨": "民主進步黨"}
 WITHDRAWN_STATUSES = {"撤案", "同意撤回"}
 
 
@@ -109,18 +112,69 @@ def build(term):
     for b in load("bills"):
         bills.setdefault(b["billNo"], b)
 
+    # 已三讀的併案審查報告所涵蓋的各版本（立法院 API v2；沒有資料時為空）
+    lyapi_dir = ROOT / "data" / "raw" / "lyapi" / f"term{term}"
+    merged_passed = {}
+    if (lyapi_dir / "review_reports.json").exists():
+        for r in json.loads((lyapi_dir / "review_reports.json").read_text(encoding="utf-8")):
+            for rel in r.get("關連議案") or []:
+                merged_passed.setdefault(rel["議案編號"], r["議案編號"])
+    # 院會會次 → 日期，用來判斷黨團提案時哪些委員在職
+    sitting_dates = {}
+    if (lyapi_dir / "meets.json").exists():
+        for m in json.loads((lyapi_dir / "meets.json").read_text(encoding="utf-8")):
+            if m["會議種類"] == "院會" and m.get("會次") and m.get("日期"):
+                dates = sorted(d for d in m["日期"] if d)
+                if dates:
+                    sitting_dates[(int(m["會期"]), int(m["會次"]))] = date.fromisoformat(dates[0])
+
+    def in_office(leg, day):
+        start, end = parse_date(leg["onboardDate"]), parse_date(leg["leaveDate"])
+        return (start is None or start <= day) and (end is None or day < end)
+
     stats = defaultdict(lambda: {
-        "lead": [], "lead_sole": 0, "lead_passed": [], "lead_withdrawn": [],
+        "lead": [], "lead_sole": 0, "lead_passed": [], "lead_merged_passed": [], "lead_withdrawn": [],
+        "lead_from_org": [], "caucus_share": 0.0, "caucus_passed_share": 0.0,
         "cosigned": 0, "cosigned_cross_party": 0,
         "lead_cosigners": 0, "lead_cosigners_cross_party": 0,
         "interpellation_replies": [],
     })
     caucus_bills = 0
+    unattributed = 0
+    caucus_counts = defaultdict(lambda: {"bills": 0, "passed": 0, "undated": 0})
+    caucus_outcomes = defaultdict(dict)
 
     for bill_no, b in bills.items():
         proposers = matcher.resolve(b["billProposer"])
         cosigners = matcher.resolve(b["billCosignatory"])
+        passed_any = b["billStatus"] == PASSED_STATUS or bill_no in merged_passed
+        org = re.sub(r"\s", "", b["billOrg"])
+        from_org = False
         if not proposers:
+            # 提案人欄位空白但提案單位寫「本院委員王小明等17人」：以第一位委員為提案人
+            m = re.match(r"本院委員(.+?)等\d+人", org)
+            if m:
+                proposers = matcher.resolve(m.group(1))
+                from_org = bool(proposers)
+        if not proposers:
+            m = re.match(r"本院(.+?)黨團$", org)
+            group = CAUCUS_NAMES.get(m.group(1)) if m else None
+            if group:
+                # 黨團提案：平均分給提案當時在職的黨團成員
+                caucus_counts[group]["bills"] += 1
+                caucus_counts[group]["passed"] += passed_any
+                day = sitting_dates.get((int(b["sessionPeriod"]), int(b["sessionTimes"] or 0)))
+                members = [l for l in legislators if l["partyGroup"] == group and (day is None or in_office(l, day))]
+                if day is None:
+                    caucus_counts[group]["undated"] += 1
+                for l in members:
+                    stats[l["name"]]["caucus_share"] += 1 / len(members)
+                if passed_any:
+                    # 同一份併案審查報告只算一次
+                    outcome = merged_passed.get(bill_no, bill_no) if b["billStatus"] != PASSED_STATUS else bill_no
+                    caucus_outcomes[group].setdefault(outcome, members)
+            else:
+                unattributed += org.startswith("本院委員")
             caucus_bills += 1  # 政府或黨團提案，不歸屬個別委員
             continue
         lead_parties = {p["party"] for p in proposers}
@@ -131,6 +185,10 @@ def build(term):
                 s["lead_sole"] += 1
             if b["billStatus"] == PASSED_STATUS:
                 s["lead_passed"].append(bill_no)
+            elif bill_no in merged_passed:
+                s["lead_merged_passed"].append(bill_no)
+            if from_org:
+                s["lead_from_org"].append(bill_no)
             if b["billStatus"] in WITHDRAWN_STATUSES:
                 s["lead_withdrawn"].append(bill_no)
             s["lead_cosigners"] += len(cosigners)
@@ -141,6 +199,12 @@ def build(term):
             if c["party"] not in lead_parties:
                 s["cosigned_cross_party"] += 1
 
+    for group, outcomes in caucus_outcomes.items():
+        caucus_counts[group]["passed_laws"] = len(outcomes)
+        for members in outcomes.values():
+            for l in members:
+                stats[l["name"]]["caucus_passed_share"] += 1 / len(members)
+
     replies = load("interpellation_replies")
     for r in replies:
         for leg in matcher.mentioned_in(r["item"]):
@@ -148,7 +212,6 @@ def build(term):
                 {"session": r["sessionPeriod"], "sitting": r["sessionTimes"], "text": r["item"]})
 
     # 出席與質詢（需要先執行 fetch_lyapi.py；沒有資料時略過）
-    lyapi_dir = ROOT / "data" / "raw" / "lyapi" / f"term{term}"
     lyapi, lyapi_coverage, lyapi_meta = {}, None, None
     if (lyapi_dir / "meets.json").exists():
         from lyapi_metrics import compute
@@ -186,6 +249,16 @@ def build(term):
                 "bills_lead": {"count": len(s["lead"]), "bill_nos": sorted(s["lead"])},
                 "bills_lead_sole": {"count": s["lead_sole"]},
                 "bills_lead_passed": {"count": len(s["lead_passed"]), "bill_nos": sorted(s["lead_passed"])},
+                "bills_lead_merged_passed": {
+                    # 計數為「參與通過的法案數」：同一份併案審查報告只算一次
+                    "count": len({merged_passed[n] for n in s["lead_merged_passed"]}),
+                    "versions": len(s["lead_merged_passed"]),
+                    "bill_nos": sorted(s["lead_merged_passed"]),
+                    "via_reports": {n: merged_passed[n] for n in sorted(s["lead_merged_passed"])},
+                },
+                "bills_lead_from_org": {"count": len(s["lead_from_org"]), "bill_nos": sorted(s["lead_from_org"])},
+                "caucus_bills_share": round(s["caucus_share"], 3),
+                "caucus_passed_share": round(s["caucus_passed_share"], 3),
                 "bills_lead_withdrawn": {"count": len(s["lead_withdrawn"]), "bill_nos": sorted(s["lead_withdrawn"])},
                 "bills_lead_pass_rate": ratio(len(s["lead_passed"]), len(s["lead"])),
                 "bills_cosigned": {"count": s["cosigned"]},
@@ -208,6 +281,9 @@ def build(term):
             "legislators": len(out),
             "bills": len(bills),
             "bills_without_individual_proposer": caucus_bills,
+            "bills_unattributed_legislator": unattributed,
+            "caucus_bills": dict(caucus_counts),
+            "merged_passed_versions": len(merged_passed),
             "interpellation_replies": len(replies),
             "attendance_coverage": lyapi_coverage,
             "unmatched_names": dict(matcher.unmatched),

@@ -145,8 +145,8 @@ footer{font-size:14px;color:var(--mute)}
 <ul>
 <li>出席是指<strong>簽到</strong>，簽到後不一定留在會場；請假也算未出席。</li>
 <li>主提案數容易灌水：同一部法律可以分條提出，也可以互相列名。因此預設權重為 0。</li>
-<li>三讀數會低估：併案審查時，通常只有其中一個版本會被標為三讀。而且多數黨的提案本來就較容易通過，這個指標對多數黨有利。</li>
-<li>黨團名義的提案不算在個別委員身上。民眾黨大多以黨團提案，所以民眾黨委員在提案類指標上分數偏低，並不代表他們沒有提案。</li>
+<li>併案審查時，通常只有其中一個版本會被標為三讀，所以另列「併案三讀」：自己的版本和其他版本一起審查後通過。不論哪一種，多數黨的提案本來就較容易通過，這些指標對多數黨有利。</li>
+<li>黨團名義的提案（民眾黨大多以黨團提案）平均分給提案當時在職的黨團成員，另列為「黨團提案」。這是一種近似：黨團提案實際上由哪位委員主導，公開資料無法得知。</li>
 <li>這些指標衡量的是「參與程度」，不是政策立場的好壞，也不代表品格。</li>
 <li>預設權重是一種價值判斷。你可以、也應該依自己的想法調整。</li>
 </ul>
@@ -163,8 +163,11 @@ const METRICS = [
   {k:"committeeAtt", label:"委員會出席率", w:20, unit:"%", note:"所屬委員會開會時有簽到的比例。正副院長不適用。"},
   {k:"plenaryAtt", label:"院會出席率", w:5, unit:"%", note:"幾乎所有人都在 92% 以上，鑑別度低，預設權重低。"},
   {k:"oral", label:"口頭質詢", w:20, unit:"場／年", note:"有口頭質詢的會議場數（院會與委員會），只算場次，不看內容。"},
-  {k:"passed", label:"主提案三讀", w:20, unit:"件／年", note:"主提案的議案中三讀通過的件數。併案時會低估；多數黨的提案較容易通過，對多數黨有利。"},
-  {k:"sole", label:"單獨主提案", w:10, unit:"件／年", note:"提案人只有本人的議案。民眾黨多以黨團名義提案，這類提案不算在個別委員身上。"},
+  {k:"passed", label:"主提案三讀", w:10, unit:"件／年", note:"自己的版本被標為三讀的件數。多數黨的提案較容易通過，對多數黨有利。"},
+  {k:"mergedPassed", label:"主提案併案三讀", w:10, unit:"件／年", note:"自己的版本和其他版本併案審查後三讀，但最後通過的是別的版本。同樣對多數黨有利。"},
+  {k:"caucusPassed", label:"黨團提案三讀（分攤）", w:5, unit:"件／年", note:"黨團名義提案中三讀（含併案）的件數，平均分給當時在職的黨團成員。民眾黨大多以黨團提案。"},
+  {k:"caucus", label:"黨團提案（分攤）", w:0, unit:"件／年", note:"黨團名義的提案數，平均分給當時在職的黨團成員。"},
+  {k:"sole", label:"單獨主提案", w:10, unit:"件／年", note:"提案人只有本人的議案。黨團名義的提案另列為「黨團提案」。"},
   {k:"lead", label:"主提案（含共同）", w:0, unit:"件／年", note:"容易灌水，預設不計入。"},
   {k:"cosigned", label:"連署", w:0, unit:"件／年", note:"連署門檻低，數量多不代表投入多。"},
   {k:"cross", label:"跨黨連署率", w:5, unit:"%", note:"連署的議案中，提案人屬於其他政黨的比例。小黨天生較高。"},
@@ -174,7 +177,7 @@ const METRICS = [
 const PRESETS = {
   "預設": Object.fromEntries(METRICS.map(m => [m.k, m.w])),
   "出席為主": {committeeAtt:30, plenaryAtt:10},
-  "立法為主": {passed:30, sole:15, cross:5},
+  "立法為主": {passed:20, mergedPassed:15, caucusPassed:10, sole:10, cross:5},
   "質詢為主": {oral:30, pWritten:10, sitIn:5},
   "全部相等": Object.fromEntries(METRICS.map(m => [m.k, 10])),
 };
@@ -203,6 +206,7 @@ function rawText(p, k) {
   if (k === "committeeAtt") return v.committeeNA ? `不適用（${v.committeeNA}）` : `${v.committeeAtt[0]} / ${v.committeeAtt[1]} 場`;
   if (k === "plenaryAtt") return `${v.plenaryAtt[0]} / ${v.plenaryAtt[1]} 天`;
   if (k === "cross") return v.cross == null ? "—" : `連署 ${v.cosigned} 件`;
+  if (k === "caucus" || k === "caucusPassed") return `${fmt(v[k], 1)} 件（分攤）`;
   return `${v[k]} ${k === "oral" ? "場" : k === "sitIn" ? "次" : "件"}`;
 }
 
@@ -270,6 +274,7 @@ function detail(p) {
     <p>${esc(p.party)}｜${esc(p.area)}｜在職 ${p.days} 天${p.inOffice ? "" : `（已離職${p.leave ? "：" + esc(p.leave) : ""}）`}</p>
     <div class="scroll"><table><thead><tr><th>指標</th><th>原始紀錄</th><th>換算</th><th>百分位</th><th>權重</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${list("主提案三讀的議案", p.lists.passed, bill)}
+    ${list("主提案併案三讀的議案", p.lists.merged, bill)}
     ${list("缺席的委員會會議", p.lists.missed, meet)}
     ${list("院會書面質詢", p.lists.written, intp)}
   </div>`;

@@ -11,6 +11,7 @@
     meets.json            該屆所有會議的列表
     meet/<會議代碼>.json   每場會議的詳細資料（含議事錄的出席、列席、質詢名單）
     interpellations.json  院會書面質詢（含全文）
+    review_reports.json   已三讀的法律案「併案審查報告」，含併案的各版本（關連議案）
 已下載且已有議事錄的會議不會重抓，除非加上 --refresh。
 """
 import argparse
@@ -126,6 +127,26 @@ def main():
         json.dumps(interpellations, ensure_ascii=False), encoding="utf-8")
     print(f"  {len(interpellations)} 筆")
 
+    print("下載法律案審查報告…")
+    reports = fetch_list("bills", "bills", {"屆": args.term, "提案來源": "審查報告", "議案類別": "法律案"})
+    passed = [r for r in reports if r.get("議案狀態") == "三讀"]
+    report_dir = out_dir / "report"
+    report_dir.mkdir(exist_ok=True)
+    details = []
+    for r in passed:
+        path = report_dir / f"{r['議案編號']}.json"
+        if path.exists() and not args.refresh:
+            details.append(json.loads(path.read_text(encoding="utf-8")))
+            continue
+        resp = get(f"bill/{r['議案編號']}")
+        detail = (resp or {}).get("data")
+        if detail:
+            path.write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
+            details.append(detail)
+        time.sleep(DELAY)
+    (out_dir / "review_reports.json").write_text(json.dumps(details, ensure_ascii=False), encoding="utf-8")
+    print(f"  審查報告 {len(reports)} 件，其中已三讀 {len(passed)} 件")
+
     meta = {
         "term": args.term,
         "fetched_at": datetime.now(timezone.utc).isoformat(),
@@ -135,6 +156,8 @@ def main():
         "meet_details": len(targets),
         "meet_details_failed": failed,
         "interpellations": len(interpellations),
+        "review_reports": len(reports),
+        "review_reports_passed": len(details),
     }
     (out_dir / "_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"完成，存放於 {out_dir.relative_to(ROOT)}")
