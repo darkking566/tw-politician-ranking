@@ -118,7 +118,7 @@ python3 scripts/build_metrics.py --term 11                  # 產生 data/metric
 ## 4. 委員識別碼
 
 委員 `id` 目前由官方英文姓名轉成小寫連字號（例如 `tinghsueh-chung`）。
-官方英文姓名的寫法並不一致，未來跨屆整合時可能需要調整，屆時會提供新舊 id 對照。
+官方英文姓名的寫法並不一致，官方改寫英文姓名時 id 也會改變，新舊 id 對照記錄在 [`data/id-aliases.json`](../data/id-aliases.json)。
 `ly_code` 是官方照片檔名中的委員代碼，只在同一屆內有效。
 
 ## 5. 下一步
